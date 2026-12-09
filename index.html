@@ -139,7 +139,7 @@ h1{font-size:clamp(56px,8.5vw,104px)}
 .fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .crumb{margin:0 0 18px;font-weight:700}
 .sec3{margin:52px 0 18px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
 .card{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
 .card h3{font-size:18px;margin-bottom:4px}
 .card p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}
@@ -154,7 +154,6 @@ h1{font-size:clamp(56px,8.5vw,104px)}
 .ax .gt span{position:absolute;top:0;font-size:13px;line-height:20px;color:var(--mute);transform:translateX(-50%)}
 .gb{position:absolute;top:1px;height:14px;border-radius:4px;background:var(--c2)}
 .gb.hot{background:var(--mag)}
-.gb.open{border-radius:4px 0 0 4px;-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
 .gkey{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:14px;color:var(--mute)}
 .sw.hot{background:var(--mag)}
 .sw.cool{background:var(--c2)}
@@ -281,6 +280,7 @@ footer{background:var(--field);color:var(--soft);font-size:14px}
 footer.band{padding-block:24px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 footer a{color:#fff}
+@media(max-width:1200px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.themes,.cards,.now,.tiles,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.cards>:last-child:nth-child(odd),.team>:last-child:nth-child(odd){grid-column:1/-1}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t t" "l f" "r r"}.feature,.pi,.show,.losfoot,.thz{grid-template-columns:minmax(0,1fr)}.fig2{min-height:230px;order:-1}}
@@ -352,7 +352,7 @@ footer a{color:#fff}
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Internet and society</h3><p>How politics, conflict and inequality show up in networks.</p><p class="tags"><span class="pill">Science 2016</span><span class="pill">TMA 2024</span><span class="pill">IMC PRIME 2025</span><span class="pill">IPEN</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>AI on the network</h3><p>Recognising AI models and agents in encrypted traffic, and AI that helps run networks.</p><p class="tags"><span class="pill">AI traffic fingerprinting</span><span class="pill">WiresharkMCP</span><span class="pill">Agentic Mini-Internet</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Security of AI and data</h3><p>Attacks on AI agents, privacy in assistants, and sensitive files left open in the cloud.</p><p class="tags"><span class="pill">CCS 2026 poster</span><span class="pill">GR-OTWatch</span></p></article>
-<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, and coverage over burnt land.</p><p class="tags"><span class="pill">AEGIS</span><span class="pill">AERIAL</span><a class="pill" href="#los">5G line of sight</a></p></article>
+<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, and coverage over burnt land.</p><p class="tags"><span class="pill">AEGIS</span><a class="pill" href="#los">5G line of sight</a></p></article>
 </div>
 <p class="earlier">Earlier: software-defined inter-domain routing, link-flooding attacks, IPv4 address-space use and programmable metasurfaces.</p>
 </div></section>
@@ -381,8 +381,7 @@ footer a{color:#fff}
 <section class="band" id="projects"><div class="wrap">
 <div class="head"><h2>Projects</h2><p>Today’s work runs from AI traffic to 5G on drones. Earlier projects produced open-source systems, a spin-off and award-winning measurements.</p></div>
 <div class="cards">
-<article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-drone"/></svg></span><div><h3>AEGIS</h3><p>Airborne 5G that keeps fire services and civil protection connected.</p><span class="pill">Funded project, FORTH-ICS</span></div></article>
-<article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><div><h3>AERIAL</h3><p>Drones carry 5G base stations into dead zones after earthquakes, floods and fires.</p><span class="pill">With ELKAK, 2025–2026</span></div></article>
+<article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-drone"/></svg></span><div><h3>AEGIS</h3><p>Drones and portable 5G base stations that keep fire services and civil protection connected in disasters. Evolved from AERIAL.</p><span class="pill">Funded by ELKAK</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><div><h3>Mobile blind spots</h3><p>Where phones reach no antenna over land burnt in 2026. <a href="#los">See the map</a></p><span class="pill">Research, 2026</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mesh"/></svg></span><div><h3>Mini-Internet platform</h3><p>Students run and defend a cloud-native Internet, now with AI agents in the loop.</p><span class="pill">Education</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></span><div><h3>AI traffic identification</h3><p>Which language model or AI agent is behind encrypted traffic?</p><span class="pill">Research</span></div></article>
@@ -396,7 +395,7 @@ footer a{color:#fff}
 <div class="gr ax" aria-hidden="true"><div class="gn"></div><div class="gt"><span style="left:3.85%">2014</span><span style="left:19.23%">2016</span><span style="left:34.62%">2018</span><span style="left:50%">2020</span><span style="left:65.38%">2022</span><span style="left:80.77%">2024</span><span style="left:96.15%">2026</span></div></div>
 <div class="gr"><div class="gn"><b>NetVolution</b><span>ERC Starting Grant, <span class="nw">2014–2018</span>, <span class="nw">€1.41M</span></span></div><div class="gt"><i class="gb" style="left:0;width:38.46%" title="NetVolution, 2014–2018"></i></div></div>
 <div class="gr"><div class="gn"><b>WiVi-2020</b><span>Marie Skłodowska-Curie doctorate, <span class="nw">2015–2019</span></span></div><div class="gt"><i class="gb" style="left:7.69%;width:38.46%" title="WiVi-2020, 2015–2019"></i></div></div>
-<div class="gr"><div class="gn"><b><a href="https://github.com/FORTH-ICS-INSPIRE/artemis">ARTEMIS</a></b><span>Open source <span class="nw">from 2016</span>; RIPE NCC fund, 2017</span></div><div class="gt"><i class="gb hot open" style="left:15.38%;width:84.62%" title="ARTEMIS, 2016 onwards"></i></div></div>
+<div class="gr"><div class="gn"><b><a href="https://github.com/FORTH-ICS-INSPIRE/artemis">ARTEMIS</a></b><span>Open source, <span class="nw">2016–2024</span>; RIPE NCC fund, 2017</span></div><div class="gt"><i class="gb hot" style="left:15.38%;width:69.23%" title="ARTEMIS, 2016–2024"></i></div></div>
 <div class="gr"><div class="gn"><b>VisorSurf</b><span>FET Open, <span class="nw">2017–2020</span>, <span class="nw">€5.75M</span> consortium</span></div><div class="gt"><i class="gb" style="left:23.08%;width:30.77%" title="VisorSurf, 2017–2020"></i></div></div>
 <div class="gr"><div class="gn"><b>PHILOS</b><span>ERC Proof of Concept, <span class="nw">2019–2020</span></span></div><div class="gt"><i class="gb hot" style="left:38.46%;width:15.38%" title="PHILOS, 2019–2020"></i></div></div>
 <div class="gr"><div class="gn"><b>RAVEN</b><span>ERC Proof of Concept, <span class="nw">2020–2021</span></span></div><div class="gt"><i class="gb hot" style="left:46.15%;width:15.38%" title="RAVEN, 2020–2021"></i></div></div>
@@ -418,7 +417,7 @@ footer a{color:#fff}
 <div class="head"><h2>Recognition and impact</h2><p>Awards, technology transfer and service to the research community since 2014.</p></div>
 <div class="show">
 <figure class="shot"><div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/artemis-ui.webp" width="1200" height="543" loading="lazy" alt="The ARTEMIS web interface: a table of detected BGP hijacks with prefixes, hijacker AS and status, resolved or ongoing"></figure>
-<div><h3>ARTEMIS</h3><p>Detects BGP prefix hijacks and mitigates them within a minute. Built with CAIDA, and adopted by AMS-IX, Internet2 and major ISPs.</p>
+<div><h3>ARTEMIS, 2016–2024</h3><p>Detected BGP prefix hijacks and mitigated them within a minute. Built with CAIDA, and adopted by AMS-IX, Internet2 and major ISPs.</p>
 <div class="kpis"><div><b>&lt;1 min</b><span>to neutralise a hijack</span></div><div><b>300+</b><span>GitHub stars, open source under <span class="nw">BSD-3</span></span></div></div>
 <a class="btn s" href="https://github.com/FORTH-ICS-INSPIRE/artemis">ARTEMIS on GitHub</a></div>
 </div>
