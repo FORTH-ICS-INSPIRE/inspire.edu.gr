@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSPIRE Group</title>
+<meta name="claude:search" content="Website of a university research group on Internet security, routing, measurement and AI networking. Visitors read its research themes, current and landmark projects, awards and funding, team, alumni with thesis titles, courses, publications and news, and find how to join. A deep blue header carries a route-map timeline of milestones with a travelling packet, followed by white sections with blue and magenta bands. Similar to an academic lab homepage.">
+<meta name="description" content="INSPIRE: Internet Security, Privacy and Intelligence Research at FORTH and the University of Crete, Heraklion, Greece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE an academic lab's front door: confident, specific, no slogans
+   IDEA a network route map: the group's history as one path of hops, with a packet travelling it
+   PICTURE full-width route timeline 2014–2026 across the blue band, stations at true time, labels on stems
+   COLOUR oxford blue #0b1f4b fields to the edges, white ground, magenta #e0115f for what matters, sky #8cc2ff support; night #07122b
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT laptop: name and lede left, figures right, route beneath across the band; phone: name, vertical route, lede, figures */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07122b);--ink:light-dark(#0e1830,#e9eef8);--mute:light-dark(#4b5671,#a9b4cb);--line:light-dark(#e1e5ee,#1d2c52);--field:light-dark(#0b1f4b,#0e2356);--mag:#e0115f;--magl:light-dark(#c40d52,#ff4d8d);--sky:#8cc2ff;--soft:#dbe4f6;--onmute:#b9c6e4;--disp:'Red Hat Display',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:var(--magl);text-underline-offset:3px}
+ul,ol{margin:0;padding:0;list-style:none}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.blue{background:var(--field);color:#fff}
+.blue a{color:#fff}
+.small{font-size:14px;color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px;align-items:end;margin-bottom:clamp(28px,3.5vw,44px)}
+.head p{margin:0;color:var(--mute);max-width:68ch}
+.blue .head p{color:var(--soft)}
+header{position:sticky;top:0;z-index:9;background:var(--field);color:#fff;border-bottom:1px solid #ffffff1a;padding-inline:max(5vw,16px)}
+.hbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font:800 21px var(--disp)}
+.logo img{display:block;height:24px;width:auto}
+nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;padding:19px 0 16px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{color:#fff;border-color:var(--mag)}
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"t f" "l f" "r r";column-gap:clamp(28px,5vw,80px)}
+.ht{grid-area:t}
+.hl{grid-area:l}
+.routebox{grid-area:r;margin-top:clamp(40px,5vw,64px)}
+h1{font-size:clamp(56px,8.5vw,104px)}
+.sub{font:700 20px/1.3 var(--disp);color:var(--sky);margin:12px 0 18px;max-width:34ch}
+.lede{color:var(--soft);max-width:60ch}
+.cta,.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.p{background:var(--mag);color:#fff}
+.btn.s{border:1.5px solid #ffffff73;color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.figs{grid-area:f;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.figs div{border-top:1px solid #ffffff38;padding-top:12px}
+.figs b{display:block;font:800 clamp(34px,3.6vw,44px)/1 var(--disp);letter-spacing:-.02em}
+.figs span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--onmute)}
+.row{position:relative}
+.lab{position:absolute;font-size:14px;line-height:1.4;color:var(--soft)}
+.up .lab{bottom:0;padding-bottom:10px}
+.dn .lab{top:0;padding-top:10px}
+.lab b,.vr b{display:block;font:700 20px var(--disp);color:#fff}
+.rail{position:relative;height:48px}
+.rail::before{content:'';position:absolute;left:0;right:0;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sky),var(--mag))}
+.rail i{position:absolute;display:block}
+.tick{top:15px;width:1px;height:18px;background:#ffffff30}
+.stem{width:2px;margin-left:-1px;background:#ffffff70}
+.stem.u{top:-10px;height:26px}
+.stem.d{top:32px;height:26px}
+.st{top:15px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--field);border:3px solid #fff}
+.st.now{background:var(--mag)}
+.pkt{left:0;top:24px;width:100%;height:0;animation:run 11s linear infinite}
+.pkt::after{content:'';position:absolute;right:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #e0115f80}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.vr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding-left:34px}
+.vr::before{content:'';position:absolute;left:8px;top:10px;bottom:16px;width:5px;border-radius:3px;background:linear-gradient(var(--sky),var(--mag))}
+.vr li{position:relative;padding-bottom:14px;font-size:15px;line-height:1.4;color:var(--soft)}
+.vr li::before{content:'';position:absolute;left:-32px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--field);border:3px solid #fff}
+.vr li:last-child::before{background:var(--mag)}
+.vr b{display:inline;font-size:18px;margin-right:8px}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px}
+.theme{border-top:2px solid var(--ink);padding-top:18px}
+.theme h3,.cur h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.theme h3::before,.cur h3::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;border:3px solid var(--mag)}
+.theme p{color:var(--mute)}
+.out{font-size:14px;margin:0}
+.theme .out{color:var(--ink)}
+.earlier{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);max-width:90ch}
+.feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--field);color:#fff;border-radius:20px;overflow:hidden}
+.ft{padding:clamp(24px,3.2vw,44px)}
+.ft h3{font-size:28px;font-weight:800;line-height:1.1;margin-bottom:12px}
+.ft p{color:var(--soft)}
+.ft .small{color:var(--onmute)}
+.meter{display:grid;gap:10px;margin:22px 0 20px}
+.mcap{font-weight:700;color:#fff;margin:0}
+.mrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.4em;gap:12px;align-items:center;font-size:14px;color:var(--soft)}
+.mrow i{position:relative;height:14px;border-radius:7px;background:#ffffff1c;overflow:hidden}
+.mrow s,.mrow u{position:absolute;top:0;bottom:0}
+.mrow s{left:0;background:var(--mag)}
+.mrow u{background:repeating-linear-gradient(135deg,var(--mag) 0 3px,transparent 3px 7px)}
+.mrow b{font:700 16px var(--disp);color:#fff;white-space:nowrap;text-align:right}
+.fig2{position:relative;overflow:hidden;min-height:300px;background:linear-gradient(#1d3f88,#10286a)}
+.fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sec3{margin:52px 0 6px}
+.cur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.cur article{border-bottom:1px solid var(--line);padding:18px 0 14px}
+.cur .k{font-size:14px;color:var(--mute);margin:0 0 4px 24px}
+.cur p:last-child{margin:0 0 0 24px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:700;color:var(--mute);padding:8px 16px 8px 0;border-bottom:2px solid var(--ink)}
+td{padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+td:first-child a{color:var(--ink);text-decoration-color:var(--mag)}
+.num{white-space:nowrap}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 36px}
+.c4 h3{margin-bottom:10px}
+.c4 li{padding:11px 0;border-top:1px solid #ffffff2e;font-size:15px;line-height:1.45;color:var(--soft)}
+.c4 li b{display:block;color:#fff}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:20px 48px;margin-bottom:52px}
+.pi h3{font-size:28px;font-weight:800;line-height:1.1}
+.role{margin:10px 0 14px;color:var(--mute)}
+.pl{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.now article{background:#ffffff0f;border:1px solid #ffffff24;border-radius:16px;padding:22px 22px 8px}
+.now h3{margin-bottom:14px}
+.now h3 a{text-decoration-color:var(--mag)}
+.hops{position:relative;padding-left:26px}
+.hops::before{content:'';position:absolute;left:6px;top:8px;bottom:22px;width:3px;border-radius:2px;background:linear-gradient(var(--sky),var(--mag))}
+.hops li{position:relative;padding-bottom:12px;font-size:15px;line-height:1.4;color:var(--soft)}
+.hops li::before{content:'';position:absolute;left:-26px;top:3px;width:15px;height:15px;border-radius:50%;background:var(--field);border:3px solid #fff}
+.hops li:last-child{color:#fff;font-weight:700}
+.hops li:last-child::before{background:var(--mag)}
+.story{margin:0 0 48px;padding:clamp(22px,2.6vw,32px);border:1px solid #ffffff24;border-radius:20px;background:#ffffff0f}
+.story h3{font-size:24px;font-weight:800;margin-bottom:24px}
+.trail{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:32px}
+.trail::before{content:'';position:absolute;left:7px;right:calc((100% - 84px)/4 - 8px);top:6px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--sky),var(--mag))}
+.trail li{position:relative;font-size:15px;line-height:1.45;color:var(--soft)}
+.trail li::before{content:'';position:absolute;left:0;top:-32px;width:15px;height:15px;border-radius:50%;background:var(--field);border:3px solid #fff}
+.trail li:last-child::before{background:var(--mag)}
+.trail b{display:block;margin-bottom:4px;font:700 17px var(--disp);color:#fff}
+.crumb{margin:0 0 18px;font-weight:700}
+.ft h1{font-size:clamp(30px,3.4vw,42px);line-height:1.06;margin-bottom:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.tools input{flex:1 1 280px;font:inherit;font-size:16px;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.course{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.course .k{font-size:14px;color:var(--mute);margin:6px 0 10px}
+.course p{font-size:15px}
+.course a{margin-top:auto;font-weight:700}
+.before{margin-top:28px;max-width:90ch;color:var(--mute)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:40px 64px;align-items:start}
+.newsbox{position:sticky;top:84px}
+.pn h2{margin-bottom:16px}
+.news li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.news time{font-weight:700;white-space:nowrap}
+.yr{font:800 20px var(--disp);padding:22px 0 8px;border-bottom:2px solid var(--ink)}
+.pub{display:grid;gap:3px;padding:13px 0;border-bottom:1px solid var(--line)}
+.pt{font-weight:700}
+.pt a{color:var(--ink);text-decoration-color:var(--mag)}
+.aw{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:#fff;background:var(--mag);padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pa{font-size:14px;color:var(--mute)}
+.pv{font-size:14px}
+.join{background:var(--mag);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px}
+.join h2{margin-bottom:16px}
+.join a{color:#fff;font-weight:700}
+.join li{padding:12px 0;border-top:1px solid #ffffff66}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.contact h3{margin-bottom:8px}
+.contact p{color:var(--mute)}
+footer{background:var(--field);color:var(--soft);font-size:14px}
+footer.band{padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer a{color:#fff}
+@media(max-width:1100px){.courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.themes,.c4,.now{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t t" "l f" "r r"}.feature,.pi{grid-template-columns:minmax(0,1fr)}.fig2{min-height:230px;order:-1}}
+@media(max-width:900px){.trail{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 0 0 28px}.trail::before{left:6px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(var(--sky),var(--mag))}.trail li::before{left:-28px;top:3px}}
+@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.newsbox{position:static}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "r" "l" "f"}.routebox{margin:22px 0 26px}.hr{display:none}.vr{position:relative;width:auto;height:auto;overflow:visible;clip-path:none}.figs{margin-top:30px}}
+@media(max-width:600px){.head,.cur,.join .wrap,.contact,.themes,.c4,.now,.courses{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;gap:2px;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.pkt{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<a class="logo" href="#top"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAABICAYAAADPhzPzAAAXr0lEQVR42u2de7BcVZXGf+uc0/cmNwmMICCggChTKhGEACqGZ0akENEBE8sZYRhGfFHyUIenNSEIDEr5YBwcGFFqGEFMFIwDgVLAgILDQ4kDiIZXIchDSDBAHje3z1nzx94796TTp7vvM+d0r6/qVNft1+2z99rrW2vttdYWAJ1PJAvIVpy35+7T+/tPEpgzlOluAiSxLBfh+vUpl047856nde7cWBYtSjEYDAaDoQOILpwby7xF6eoL9/lMrRZdVIujGfV6xlCqANRiIalFDNWz5wbXZ6fNOOe+a8NnbPgMBoPB0JZoAF6+cJ/PzJhWu3T92pShLEsFiUTca6qooll/EsVJErFmUD887ay7f6Q6PxJZkNkQGgwGg6El0QxesM/MLJZ7o0j66qkiEDV7o6qmfbU4StPshfXp0MwZ5yx7EQUR1IbRYDAYDEWI6hGnTumLpwzVMy0iGQARiQeH0rR/arJtFNVOEFDOPSi2ITQYDAZDS6JR5PChoUwFidq6PyCkqqJ6mHvmdgudGQwGg6E10USwYz1TCXsyrZlGJEtVENlZLzm8XxaQKR18zmAwGAy9SzSj+ZAxi8FgMBhGQDT6dBKJqnawqa+qUSyK6pNyys2DOp9IsGQAg8FgMLT2aG6s1SJRtO1+i4ISiyDc7J45KLIhNBgMBkNLoomiga8ODmWv9sUSZVBINplq2l+Lk8G19efTLL5KQTj3divaNBgMBkNroplyxh2P1NPs5FpfLH2RRKpaV8iGL00z1frUWhQLqnWpnTDjnLufZ+7cyGpoDAaDwdCWaHQh8fSz77ty9br0RCJWDUyrJQO1KOpPJJqSSDTQF8fTptUSRZ4azJIPTT/jriULF1q/M4PBYDB0BtdmxjfKXHnRrJ2mRcmnQOfU69m2AEkteTpWvXnF6uw72y2497mFC+fG86zPmcFgMBhGioVz525U5a/zZw3o/FkDGz03F+sEYDAYDIbRQ+cT6fyDko2eA9H5ByWqVj5jMBgMhpEjdGgWFs3dkKq89KE/y8Hhj923LdzwP/ehRbpgwaaZaqoaU566Tg2XiJQyeUFVBTZ4i+H3doXtMtYxbxibbkU2WfLpx7NdWUI22WvF/678Ver5EpGsB++/9Lq0LAo98SRYlt8Tq6rVIhny8hn10P2KXwNxD895pKpJt8uqAKz50r4H9k+T4wfXZXWEyLNrq4+lfX1x//rBdPG0c+67buFc4nmLSMPAAScD23pLbXOwcwS8ArwAPAn8XkT+2GjViUi6uYQLXOs4//eOwGxgD+DNwPSKezUZ0A8sEZFLVDUaqQUYPqOqewIf2YyyNFGRhAz4M/As8ADwqIjUm8nHeMmcH8+9/PpMm4yneu/xAhF5dDTzNhKvKr/+VLUfeD2wK/A64DX+90jJ5DoC7hCRZWMZn2ZzrKq7AG8FdgG2AaaUQA+Il5UXgKdzsqrBWPYeTstxSAA0YvdooPaPU7UOUQfzminMqLF+hb4IXLfra2ZFqvcFdzsBzgS2K5GArFPVB4CfAz8UkXuBNLirE7GYWnkxYYGp6hzgk8BhwJZdaLC9mDdoRiHgAHsBZ3W5YZsCD6nqTcD3ROTBRlkZJ4WBN2SOb/PeK4FHJ0LJ5+4pVdWpwOHAUcC7gDcBtQrM11nAMk862Rh1wG7ekHo/8A5PLmVGHfitqt4AXCMiyzuR1cS/aZA19XTNYJqKEHWw8V8fiCVBWFPw+kpg65wFsDkR+8nb11+nq+rPgW+IyE/c7WvMJMSlw2So6luBC4EPNSibsllwY1GcMRTKx0gw6IU7fGe3IfL3tYe/Pqeq1wPnichDIbowjrK53o9ls7UZnhuaIC9evfxvA5zoCW+3Jl5VVlKPPsjg6jF4cvgxeAtwBjAPGGiYg6zEspoAs/x1uqr+N/BlEXk8N8falGgQFUT8IpZY2qg6RdW9vzBGF/vvLgPRBOHVXGjgEOAQVb0FOEdE7vHxYpkossmRzLHApcCM3IKKulCJxuM09+JlqZuTAjSnYGte+bxfVReIyMX50Nc4jWdI1omavBaNt7GTk31R1c8CZ/vwWFDe4X9LyedZRivX+flT1bM9yWyR8xLC2Ecl0ZmdyOpU4BPAXFX9ooh8KxBqox7tlY1HaVDmwaL7G+BOVf1SsBonYjNWVRO/0M4GrvIkU8/9Jksd721IzlpUL5/TgK+o6iJVneb3Vyq3XnOy/zZgKfBvnmTqfg3GOeXdlesgtz+2lQ85XeBJJkQxkgrpgUZZreP20y5V1atUtb+ZHu3VjKcg2MEV/iJwk6pu6wUiHueFVlfV07yAhQWWYDAUW81hEX8YuEFVt3DipJVRxjnZPxr4JXCgv6egXLte/+RI5vXAbbi9mHouuiIVl9U84RwL/FBVpwTPJrzRKbtIvCskHZ6YKS6OWBxmCq5VVoKBkDaEEwbpfcCtqnqEiDw1HqEKHzKoq+p7ga/liK3VbyprfHokSHP3MhnIKrxQpc0iHgIOBn4AfMDLVVr2OoYcyXwSuCwnF50YWNrwWBaEzEftcAzEGwczgMXAnl7XJBWU6U5l9UjgGm8gRaqaiYjL3xZISKKoFmdR3EHWWT3TPpIIsnpRhsgUyhNrTHPem7QYpDowE/ipqh4qIs+OMX0xCNmWwBUdTFZK+eOzI/EYYeNNzolElccspfl+SUDNL+DDgYtE5Ave4y5tv8EcyZzoSSZrkIsixZqx8R5N2az9aCMDvYP3+7DhlcDefh5rbQg2Zfz2NydKl8ZtZPVvgfNF5Owgq45olFUMpX8cSrNsKJX2Nyia9tXTWEVWAMzafro2DNbjDG8abS5hSYDXsnG6YNqCcALZvMW7f4cC9TEkCAQh+wKwUxtLJstN3uPAY8C6CrvVYVP77kmwTBX4E8MbqlXxBhNcCUCtwVpuJZufV9UlInLbOKc+jyfJBC/+sAaSiVrMnzYYWeuAV4G1JSPUkNz0UofjkKrqccAxHZBMIJigI57BZQiWQaYjL6v9HcpqCpyhqjeIyF2qGssECVsZ2LjPK/iZuDTiDzKc5dEqGy4IxCUicupoFnQgJ5/G+XvcZlmRhRYE7HbcHs4vRGQdPY7cQv074Go2TW8ORsxa4O3AE4yyrmEzoR9X03IwLs1374b7KpKT+3Fp+hl0nvacG88PAdfTOr35PRsUxAhkP7futwfuw236t1pr+Tl9DPgJcAuuhmcl8LIn2NKJZ6txz+1N/BXwoB8PLRgHzemGZ3DJQov959aUhGgSXI3TbOA4/9hKj4Z5vRd4zwaPRufvt8UrfekOfWmS0g+DadaagOqR9sf1eFCiF7Y8+94VCiK5wZjMAsgWWAcs99d1qvpG4DTg0znWjVtYj6d4Rr5lFGQT++84Btiqxf8Kz38X+Hiu2rYK/Z7GvCDH06X3G65V6sG0Fldl/YCqXgqcAvyrJ6BmZBP7hb0X8EERua6MITQ/D//uSaZV7VN47UlvYF0jIqvpDoRoxonADi2iGfl5/iauI8PzJbyf9cDD/vq2qs4DvuEJtBnZBLncFzhCRBYnAKv7s2MG+pMrBgfT9WQSJ+1UXJLWk6m1/nR9/QLgX379iVkJ//nroQJW36xyHyZSRJ4ATlbVH+Iqn3ctWAh5Jf81Vd1nFCG0QLRHtbBGwv++RUT+KfR9Yrhw1JrWjWCeQ1sTVa1SYkDYm0lF5Ou+e8WPcOnvzcgmyMVnfVFnaWQk5zEd6SMIrUgmKN7vAaeIyEr/HQkb17yVc9LaezOZqta8p1rkoYbvWAN8TESubxiDsiYDqIgsVNX7gSXeK89aeGufBhzRkGkcxxIh9EXSfhMqgyiOJSKTZDSTMZny3+DWRyJyh6rO9gv63QULIngkbweOFZHveAGod7DgxFt1M3AtJZpt9AY3ei1wUt4KMs4Y/eKvmEcT5CDzRkbNe88f86Etmshl2F/cH3jTRPYjGyHJBOUaAeflFFMrkvmyiJyZU65p6PXWJd7Mvri+ZdpkHvNFj3NFZIknpnqJxyCvS2si8og3Ku4uMIyCrB6gqrtFXiQUdTeeKdruAslQFKmO1S0imd+kTETkWVw+++O5kEQzBlcfQqsx3ButE+aH4cZ4RR6PADeLyPKybuwaJo8kRWTIL+D/wcXpm4XFQoPDPuCA3IIug3JVv6b2onXsPgG+JiJnhu7lIlLvorbzYf3Pzt1zs/UfARd7kukTkaGqjEFOVv8AnE/zvdHQOHYA2D/a6AVFhPYXVHcPIUc2L+Ga2a1rZOwGa/LtwEFeCKIRCNo2DLfhkQLr4KYu2o8xjB3BmLnIe7utNo/3LKG1+6kWYZ8QOfi5iHw+FybOumwOw1jsXuDZBQ/nReBi7wVW0ZOr+9/+XVziRtxEh4a/39mTnQFyZHMf8FWKs5VCi4iPjMKimZGzXiggsadtP8aQ97r943Jc1pYUeDXgWuoXydfkadXhyvedgINo3qsshFVexXUr3+DJdeE0asP8NPNmAJZ6Y5cqkm2YO7+/9qsCWdzQMbyXD91KPSN/BVeH0YyRQ5zxEN/DJx1BkkOrUFiYkK3NozE0GiFeJpYVeNoB27Z5fbIQdMihuP5szc65CfVr3/ax/aQHQsV9bYjoqQ5POy0zwm9f3kYW+3qWaEIoTERextVpUGA9KrAzw+3M25FCGOyXGryXZu+ZbR6NYRSGSidyONkW/P40zxYLoaK1uMaLQnVbBo1mXAqVdDd4dB0ayj1/jHBoUliU5RMWRYLbqxkJ0TzjF1ezgqvwfz7gmyVSpWaJhglFSG+f2UbexnKo3HgabIEQ96B5hmXYo7xTRB7zn8lsmrtKVndtI4v1yAZKFFeF+1QBKYS/O/Jocovoj7hq9WbWTYi97wCc7hdrzcim562eyBs/2+OK3aB5ajy4cO9mJZogr6o6gOvC0ez3hN97q39/bDPdFbIaejluAezXRlaf7OlW9eHcBBF5VVWfAN7Axn3H8thuBJMQitduB95G83TPkIBwpqreLyI/UtUonMFdgZCAdulm7uZE7FNHT8Id7V1UUAyuq8Dm9miCYbYNML3FewAe9uvNZrk7kHhZ/SjFXSDC3P/WzkQZHozn2rzvNQXeSStcjauMjVr8XwGuVdWTgcurVLQWqpitBmhcxrLmF+5euFZJRbUooZj4F8ErL8HPn0Jxw8hwD38ZxfoxlHTde1ndATiX4u4Hgisfud2IZhjtFHxtBJ5SyGi7yyuEA1owfjgE6lvA8aq6CNdTqE75stEy3N7Ac8CzgRRD9owRzqjCD2HshlR1V1zHigGa11+F7K17gIdDF4oSebmdGHSG6spq5PVb3TcMXkxx49Qgq78BHjCi6XwhjNQSC61oFuA60mqb8IPiYp37VWCsVgO/V9W7gGtF5C6G08U3R0gtCi2GqhSa8SQR2tAcjOvBtwutOx4LcJkPQ3XUFslQzunPyWzZ98rDmk496RwA/AeuKLVVTzsBrthw8JlhQpRI6vdqblXV7wInUHwmRbBss5ySKasFKLh6iVn++qyqLsX1rrrZC+Jk99961f+/SmUz+U30vYETce3XoX3r9YeBhd7CNA+yuhjyMru+IrL6Wi+rH8ednhn0VVwQ+YiAR4Dvq6oY0UwsQqPBz3lPZSatD0Crygmb+Q67Ee5MlYNV9SrgcyKyYhL6twUi7gOuVtXVFQrPKK5zxE64cz5oQzL5+pRTRWTQ+uNVFkExf0xVD6Qah/VFwI64MFk7WQ2vJcA/i8g6VY2NaCbWq/ENhWWVqh4N/AxX/NnpueGlvbUGpR6qwY8DZqnqPBH53SQpwxiYU+Gx1NyiLVq4de8Jf1NEfmokU2214B+3YwSZrGUxnNn0NNRNPDUvq1eKyOIgq0Y0E082mR/sR1T1vcB13rMJk9YNdQVxTiHujquZmDOJZFNVpRs2WFvJQFi4t+KOci7qNm6opoFRFXQSbQmy+itcSH1DD0kjmskhmzRHNgfgTqf7h5yVkN+XqXJ2Tticfh3wY1V9N7ByEvZsurEIUHOezB2401rrwVO2VdUVnk3cRbKaell9EDhGRFb7da9Q7YZuVSSbSET+IiLHA0cCd/o5SHJEk/lJK+tVb+NBBLLZDfiWFzRLbR35ohW/cH8CHCUiq5wYGckYSoU0t+5vBQ4WkWcbjUsjmsklm3CaYiQiN4rIbOC9wGXAH3BpwyGUUtYrYbjTtbYhm3mqelTw6EwCWiJjuHYqNKE8S0Q+6Pf4IusRZiiZrIZowhDuALT3+USgTWTVQmeTTzaK6xEUi0gqIrcAt/h45i647I5+iqttNye2xB1POweXaRaErqjzgQILVPUmJrbeI6W6FeeBWEIMvA5cC1wkIg+FfmJGMl2prLOKy6p6j/s8EfkNFJc2GNFsPsIJxU9x7u/H/VV2nK+qR+C6GexcQIph0/od3tK5wbeumAjC6QZv6XfAjcA1IrIsyIZll3UtqlLK0AwPAzcDV4vIr/OyWmQQGdGUh3BCIkDZ9zME1/V6iaoegtuofn2BZxPaqBwH3DBBXkcK/BhYRfPD68o6hi8DK4BHgf/DNZ0MLX2ivGwYus6TibxhcaePXmQll9VXcMc1L8c1c31YRIbyequdrBrRlIdwKnUAmm8C+YSq/j1wWwFBhgSHd6vqNJ+JMl4b2sGLGgQ+LSIvVF0GQuduC5P1BNHcKCKnd4mstl3PRjSG0RLjkA+F3aGqS4APsGnfo+Dh7Ig7HOkBxr8SWoAtVXUlw0cvVGIIc4SpWBfsXkO/V9ZV6Fc3Zlk1ojGM1bIR4AeeaLSFBffmHNGMN1Kf2WbegKEyS8fLrPSCgWHpzYaxLhbFxW6h+aZ8IJ8tGqwjg8HQIzCiMYyJaPzjYI5EtI37bTAYjGgMho4hPnS2jf87a0EogzZcBsMGZKFGyojGYGhDND50NidHNEUy9kyDF2QwdPXaaPP8O6uWaWpEY5h0hM6sqjoDOLZAnkIK8hrcIUhGNIZeIZhnC14Phcz7q+rRPiGgz4jGYBgmF/FX6GaQARfjCjZTmhdsKi7b7DkfKjCiMfQC0SxrYViFdXC5qu4tIutVNVLVuFvDaZbebOiYZHKFlqGbwfnAJyk+Nzx4NDf6hqIT1YLGYCjNUvGPS3MeTBHRvBb4maqeJiJXNUQLuoVwMhFRIxpDZ2aaJxlV3Rp4F+546kMpPjc8nMQ3CFyT83AMhm5G2OS/x3vyMwsMsXAkyFbAf6nq8cDlwG3d0OXCPJrJ9QJiH4M9FfgorgK4qg0g1cvLGxg+grbdueEx8H0RecwaRBp6xSDzsl5X1QuB71McLg4dkBU4xF8rVfVB4EnK3zGgE33xdRFZZkQzwXLnH/8a2K+brDZaH0MdQmargHNtb8bQY2QTDjm8VlWPBY7wpJEU6Ahh+LC7rYADu2g4FgNGNJOEdQyfTln1Me+kvXnq7/MLIvKkeTOGHo1oCHAC8CvgjW3Wf5wz0rImhlsVPZoIdyiahc4m0bOJ23gBXbG2ciRziYhcYSRj6FGvJvNezfOqejTu/JbtOjA2pUt0RAirC1h6s2H8kD87/HIROdWnQVsCgKGXySb2B9kdiDt3KMkZZD0DIxrDeHgwIasmw51z/6lQ0DlOZ88YDFUlm9STzXJgNu5U2nyEo94Lxphz4SLxcUHJtKP8bclAM7SrlEiIjTb268oY+/neOk7fU5ZxCi5+lHPzfwGcKSJ3eZLRcTzgrNm8hIQD85hGP57Nwh35OR4JwndqwTz1rMGRSw54BThJVRcBZwGHsXEYLWtYX1XGRrKUAGSp9tEXRVOGsiiK2t9fmmkffTGsTbupdcIUmm90h3ucOobv7vff222tJlZ5grlCRBbDhJxzX6N1AsI0rDP0SI3LovEMz410jyACBjoyanuXbEJ9TSQiS4Glqjob+AjwPtx5Td0UYYry854A1Pr6H8/WZUsH61mKSCc3m/avy2qq7hySV7afXmVrJfz2+4Gt2bTWJWxu/2YU1l547++A26l+HU2EOz/8KVwmzf+KyCMb3jC+JBPG7k8FY5c/ynntGCzxXvJkAJ7HVa03q4EKtU8vdTie4fVXgZ96Q6rIo1nR63PkPfw07F2KyC+BX6rqVGAPYG9gL+B1uPObsgobUUGWngf4f1lBVZkRqw2LAAAAAElFTkSuQmCC" alt="INSPIRE" width="137" height="24"></a>
+<nav aria-label="Sections"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#impact">Impact</a><a href="#people">People</a><a href="#alumni">Alumni</a><a href="#teaching">Teaching</a><a href="#publications">Papers</a><a href="#join">Join</a></nav>
+</div></header>
+<main>
+<section class="band blue hero" id="top"><div class="wrap">
+<div class="ht"><h1>INSPIRE</h1><p class="sub">Internet Security, Privacy and Intelligence Research at FORTH and the University of Crete</p></div>
+<div class="hl"><p class="lede">We measure how the Internet really works and build systems that protect it. Since 2014 we have built ARTEMIS, which neutralises BGP hijacks within a minute, published in Science, won the ACM SIGCOMM Best Paper Award and spun off a company, <a href="#codebgp">Code BGP</a>. Today we also study AI on the network, the security of AI agents, and networks that must keep working in disasters.</p>
+<div class="cta"><a class="btn p" href="#join">Join the group</a><a class="btn s" href="#publications">Read our papers</a></div></div>
+<div class="figs">
+<div><b>€2.6M+</b><span>in competitive funding, including three ERC grants and a FET Open grant</span></div>
+<div><b>1st</b><span>ACM SIGCOMM Best Paper Award for a Greek institution, 2021</span></div>
+<div><b id="nth">51</b><span>BSc and MSc theses supervised at the University of Crete</span></div>
+<div><b>9,400+</b><span>Google Scholar citations to the PI’s papers and to papers alumni wrote in the group</span></div>
+</div>
+<div class="routebox">
+<div class="hr" aria-hidden="true"><div class="row up" id="up"></div><div class="rail" id="rail"></div><div class="row dn" id="dn"></div></div>
+<ol class="vr" id="vr">
+<li data-y="2014"><b>2014</b>INSPIRE founded with an ERC Starting Grant, NetVolution</li>
+<li data-y="2016"><b>2016</b>A paper in Science; PAM 2016 hosted in Heraklion</li>
+<li data-y="2018"><b>2018</b>ARTEMIS stops BGP hijacks within a minute; ERC Proof of Concept, PHILOS</li>
+<li data-y="2019"><b>2019</b>Second ERC Proof of Concept, RAVEN</li>
+<li data-y="2021"><b>2021</b>ACM SIGCOMM Best Paper Award; Code BGP spin-off founded</li>
+<li data-y="2023"><b>2023</b>Code BGP acquired by Cisco</li>
+<li data-y="2025"><b>2025</b>New course: Internet Measurements Laboratory</li>
+<li data-y="2026"><b>2026</b>Maps of mobile blind spots over burnt land</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<div class="head"><h2>Research</h2><p>We study how the Internet really works, then build what it is missing: systems that stop attacks, data that maps its structure, and tools that operators, researchers and students use.</p></div>
+<div class="themes">
+<article class="theme"><h3>Routing security</h3><p>BGP, the protocol that glues the Internet together, trusts every network by default. We detect and mitigate prefix hijacks in real time, measure how exposed networks are, and simulate defences such as RPKI filtering.</p><p class="out"><b>Outputs:</b> ARTEMIS (SIGCOMM 2016, ToN 2018), RAVEN, Code BGP, a survey of network operators (CCR 2018)</p></article>
+<article class="theme"><h3>Interconnection</h3><p>Who connects to whom, where, and at what cost in latency. We map Internet exchange points, colocation facilities and remote peering, and traced seven years of hypergiants placing servers inside other networks.</p><p class="out"><b>Outputs:</b> hypergiants’ off-nets (SIGCOMM 2021 Best Paper), traIXroute, remote peering (IMC 2018, ToN 2020), colocation (IMC 2017, INFOCOM 2019)</p></article>
+<article class="theme"><h3>Internet and society</h3><p>How politics, conflict and inequality show up in networks: political bias in Internet service across ethnic groups, peering during the war in Ukraine, and routing that follows geopolitics.</p><p class="out"><b>Outputs:</b> Science 2016, TMA 2024, IMC PRIME 2025, Internet penetration estimates (PAM 2015), IPEN</p></article>
+<article class="theme"><h3>AI on the network</h3><p>Telling which AI models and agents are behind encrypted traffic, and putting AI to work for operators: assistants that analyse packet captures and agents that run networks.</p><p class="out"><b>Outputs:</b> AI traffic fingerprinting, WiresharkMCP, the agentic Mini-Internet</p></article>
+<article class="theme"><h3>Security of AI and data</h3><p>Attacks on AI agents through their tools and apps, manipulation by agents, privacy in deployed assistants, and sensitive files left open in public cloud buckets.</p><p class="out"><b>Outputs:</b> leaked-file classification with open-source LLMs (CCS 2026 poster), GR-OTWatch</p></article>
+<article class="theme"><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G base stations carried by drones, UAV-aided wireless networks, and maps of where mobile coverage fails over burnt land.</p><p class="out"><b>Outputs:</b> AEGIS, AERIAL, mobile blind-spot maps, UAV caching (SIGCOMM workshop 2019)</p></article>
+</div>
+<p class="earlier">Earlier strands: software-defined inter-domain routing (SIGCOMM 2014, Computer Networks 2015), link-flooding attacks (INFOCOM 2016), IPv4 address-space use (JSAC 2016) and programmable metasurfaces (VisorSurf).</p>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Projects</h2><p>Current work runs from AI traffic to 5G on drones. Earlier projects produced open-source systems, a spin-off and award-winning measurements.</p></div>
+<h3 class="sec3">Current projects</h3>
+<div class="cur">
+<article><h3>AEGIS</h3><p class="k">Funded project, FORTH-ICS</p><p>Airborne 5G for emergency response: drones and rapidly deployable base stations that keep fire services and civil protection connected.</p></article>
+<article><h3>AERIAL</h3><p class="k">With ELKAK, 2025–2026</p><p>AI-enabled drones that carry 5G base stations into dead zones after earthquakes, floods and fires.</p></article>
+<article><h3>Mobile blind spots in burnt areas</h3><p class="k">Research, 2026</p><p>Where a phone can reach no antenna over land burnt in the 2026 fires, from line of sight over terrain. <a href="blind-spots.html">See the maps</a></p></article>
+<article><h3>Mini-Internet platform</h3><p class="k">Education</p><p>A cloud-native Internet emulation where students configure BGP and OSPF, negotiate peering and defend against attacks, now with AI agents in the loop.</p></article>
+<article><h3>AI traffic identification</h3><p class="k">Research</p><p>Identifying language models and AI agents from encrypted network traffic.</p></article>
+<article><h3>WiresharkMCP</h3><p class="k">Tool</p><p>Connects AI assistants to Wireshark so they can help analyse packet captures.</p></article>
+<article><h3>Leaked-file classification</h3><p class="k">ACM CCS 2026 poster</p><p>Local, open-source LLMs rate the sensitivity of files found in public cloud buckets, so owners can be warned.</p></article>
+<article><h3>GR-OTWatch</h3><p class="k">challenge4security finalist, 2026</p><p>Monitors industrial, IoT and data-store services exposed to the Internet in Greece.</p></article>
+<article><h3>Satellite Internet</h3><p class="k">Measurement</p><p>How satellite access networks such as Starlink perform and route traffic.</p></article>
+</div>
+<h3 class="sec3" style="margin-bottom:12px">Landmark projects</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Type and years</th><th>What it achieved</th></tr></thead><tbody>
+<tr><td data-l="Project">NetVolution</td><td data-l="Type">ERC Starting Grant, 2014–2018, €1.41M</td><td data-l="Result">Software-defined principles for Internet routing; the start of the group’s routing work.</td></tr>
+<tr><td data-l="Project"><a href="https://github.com/FORTH-ICS-INSPIRE/artemis">ARTEMIS</a></td><td data-l="Type">Open-source system, 2016 onwards</td><td data-l="Result">Detects and mitigates BGP prefix hijacks within a minute. Tested at AMS-IX, a major Greek ISP, FORTH and Internet2; built with CAIDA.</td></tr>
+<tr><td data-l="Project">PHILOS</td><td data-l="Type">ERC Proof of Concept, 2018–2019</td><td data-l="Result">Took real-time hijack detection and mitigation to network operators.</td></tr>
+<tr><td data-l="Project">RAVEN</td><td data-l="Type">ERC Proof of Concept, 2020–2021</td><td data-l="Result">Evaluates how vulnerable a network is to routing attacks.</td></tr>
+<tr><td data-l="Project">Code BGP</td><td data-l="Type">Spin-off, 2021–2023</td><td data-l="Result">BGP monitoring as a service from hundreds of vantage points; acquired in 2023.</td></tr>
+<tr><td data-l="Project">VisorSurf</td><td data-l="Type">FET Open, 2016–2019</td><td data-l="Result">A hardware platform for software-defined metasurfaces; a €5.75M consortium initiated at FORTH-ICS by group members.</td></tr>
+<tr><td data-l="Project">WiVi-2020</td><td data-l="Type">Marie Skłodowska-Curie EID, 2015–2018</td><td data-l="Result">European Industrial Doctorate that hosted a PhD researcher in the group.</td></tr>
+<tr><td data-l="Project">Hypergiants’ off-nets</td><td data-l="Type">ACM SIGCOMM 2021</td><td data-l="Result">Seven years of how Google, Facebook, Netflix and Akamai place servers inside other networks; Best Paper Award.</td></tr>
+<tr><td data-l="Project">traIXroute</td><td data-l="Type">Tool, PAM 2016</td><td data-l="Result">Finds Internet exchange points in traceroute paths.</td></tr>
+<tr><td data-l="Project">Remote peering</td><td data-l="Type">IMC 2018, ToN 2020</td><td data-l="Result">Uncovered remote peering at IXPs, with the Remote IXP Peering Observatory.</td></tr>
+<tr><td data-l="Project">Colocation</td><td data-l="Type">IMC 2017, INFOCOM 2019</td><td data-l="Result">Lower-latency shortcuts through colocation facilities, and detection of outages there.</td></tr>
+<tr><td data-l="Project">Eyeball-Jedi and IPEN</td><td data-l="Type">Measurement and data</td><td data-l="Result">Connectivity between the largest user networks of a country, and Internet growth against economic and political indicators.</td></tr>
+<tr><td data-l="Project">SIREN</td><td data-l="Type">Tool</td><td data-l="Result">Emulation of hybrid SDN and BGP inter-domain routing.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band blue" id="impact"><div class="wrap">
+<div class="head"><h2>Recognition and impact</h2><p>Awards, funding, technology transfer and service to the research community since the group began in 2014.</p></div>
+<div class="story" id="codebgp">
+<h3>Code BGP, from lab to acquisition</h3>
+<ol class="trail">
+<li><b>Research</b>Two decades of Internet routing and measurement research, from AS Rank at CAIDA to the group’s papers at ACM SIGCOMM and in Science.</li>
+<li><b>ARTEMIS, from 2016</b>Open-source detection of BGP hijacks within a minute, adopted by AMS-IX, Internet2 and major ISPs before the company existed.</li>
+<li><b>Spin-off, 2021</b>Fontas (CEO), Vasileios Kotronis (CTO) and Lefteris Manassakis (COO) founded Code BGP, backed by Marathon VC. Its cloud platform watched routing worldwide and flagged incidents in real time for cybersecurity authorities and global enterprises.</li>
+<li><b>Acquired, August 2023</b>The first FORTH technology start-up to be acquired by a Silicon Valley company.</li>
+</ol></div>
+<div class="c4">
+<div><h3>Recognition</h3><ul>
+<li><b>ACM SIGCOMM Best Paper Award, 2021</b>The first for a Greek institution, for “Seven years in the life of Hypergiants’ off-nets”.</li>
+<li><b>Science, 2016</b>“Digital discrimination: Political bias in Internet service provision across ethnic groups”.</li>
+<li><b>challenge4security finalist, 2026</b>GR-OTWatch, built in a BSc thesis.</li>
+<li><b>1,500+ citations</b>Christos Liaskos’s 2018 paper on software-controlled metasurfaces, written at FORTH.</li></ul></div>
+<div><h3>Funding</h3><ul>
+<li><b>ERC Starting Grant, NetVolution</b>2014–2018, €1.41M</li>
+<li><b>ERC Proofs of Concept, PHILOS and RAVEN</b>2018–2019 and 2020–2021</li>
+<li><b>FET Open, VisorSurf</b>2016–2019, €5.75M consortium</li>
+<li><b>Marie Skłodowska-Curie, WiVi-2020</b>2015–2018</li>
+<li><b>RIPE NCC Community Projects Fund</b>ARTEMIS, 2018–2019</li>
+<li><b>AEGIS</b>Current</li></ul></div>
+<div><h3>Transfer</h3><ul>
+<li><b>ARTEMIS</b>Open source under BSD-3, with 300+ stars on GitHub.</li>
+<li><b>Open data and tools</b>traIXroute, the Remote IXP Peering Observatory and IPEN.</li></ul></div>
+<div><h3>Service</h3><ul>
+<li><b>General Chair</b>ACM CoNEXT 2018 and PAM 2016, both in Heraklion</li>
+<li><b>PAM Steering Committee</b>Since 2016</li>
+<li><b>Chair</b>IEEE Global Internet Symposium 2018</li>
+<li><b>Program Chair</b>TMA 2012</li>
+<li><b>Organiser</b>BGP Hackathon 2016</li>
+<li><b>Program committee</b>ACM SIGCOMM 2017</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="people"><div class="wrap">
+<div class="head"><h2>People</h2><p>INSPIRE is based at the Institute of Computer Science of FORTH and the Department of Computer Science of the University of Crete, in Heraklion.</p></div>
+<div class="pi">
+<div><h3>Xenofontas (Fontas) Dimitropoulos</h3><p class="role">Professor of Computer Science at the University of Crete, and founder and leader of INSPIRE.</p>
+<p class="pl"><a href="https://www.linkedin.com/in/xenofontasdimitropoulos/">LinkedIn</a><a href="https://scholar.google.com/citations?user=pWyNwcMAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0003-2600-7633">ORCID</a></p></div>
+<div><p>Fontas received his PhD from Georgia Tech in 2006. At CAIDA he designed heuristics for inferring the business relationships between autonomous systems and introduced AS Rank, the AS Relationships dataset and an AS taxonomy, which the community still uses. At IBM Research Zurich he worked on traffic anomaly detection and network economics, contributing to the Aurora traffic-profiling system that moved into IBM Tivoli. From 2008 to 2013 he was a lecturer and senior researcher at ETH Zurich, supervising PhD theses on network monitoring, software-defined networking, privacy and security.</p>
+<p>In 2014 he joined the University of Crete and founded INSPIRE at FORTH; he became Associate Professor in 2019 and Professor in 2024. He has led three ERC grants, and the group received the ACM SIGCOMM 2021 Best Paper Award. In 2021 he co-founded Code BGP with two group members, Vasileios Kotronis and Lefteris Manassakis, to monitor Internet routing worldwide from hundreds of vantage points, backed by Marathon VC. He was its CEO until its acquisition in 2023.</p>
+<p class="small">Earlier recognition: best paper awards at PAM 2006 and the IEEE S&amp;P Workshop on Cyber Crime 2013, an IBM Invention Achievement Award (2008, three US patents), a Marie Curie International Reintegration Grant (2007) and a Fulbright scholarship (2001).</p></div>
+</div>
+<h3 style="margin-bottom:12px">Current team</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Level</th><th>Working on</th></tr></thead><tbody id="team"></tbody></table></div>
+</div></section>
+
+<section class="band blue" id="alumni"><div class="wrap">
+<div class="head"><h2>Alumni</h2><p>Our students and researchers went on to faculty posts, doctorates at leading universities, and a company of their own.</p></div>
+<div class="now">
+<article><h3><a href="https://www.cse.uoi.gr/~cliaskos/">Christos Liaskos</a></h3><ol class="hops"><li>Postdoc with us from 2014</li><li>His 2018 paper on software-controlled metasurfaces, written at FORTH, has 1,500+ citations</li><li>Associate Professor, University of Ioannina</li></ol></article>
+<article><h3><a href="https://www.linkedin.com/search/results/people/?keywords=Savvas%20Kastanakis">Savvas Kastanakis</a></h3><ol class="hops"><li>BSc 2018 and MSc 2020 with us</li><li>PhD, Lancaster University, 2024</li><li>Assistant Professor, University of Liège</li></ol></article>
+<article><h3><a href="https://www.pgigis.net">Petros Gigis</a></h3><ol class="hops"><li>BSc 2015 and MSc 2018, then research engineer</li><li>PhD, University College London, 2025</li><li>Leads OpenPenny, funded by the RIPE NCC Community Projects Fund</li></ol></article>
+<article><h3><a href="https://sites.google.com/site/pavlossermpezis/">Pavlos Sermpezis</a></h3><ol class="hops"><li>Postdoc with us for five years from 2015; first author of ARTEMIS (ToN 2018)</li><li>Postdoc at Aristotle University of Thessaloniki; PI of AI4NetMon, funded by the RIPE NCC</li><li>Now at Measurement Lab (M-Lab)</li></ol></article>
+<article><h3><a href="https://www.linkedin.com/in/vasileios-kotronis-2b269b5b">Vasileios Kotronis</a></h3><ol class="hops"><li>Postdoc with us from 2016</li><li>Co-founder and CTO, Code BGP</li></ol></article>
+<article><h3><a href="https://www.linkedin.com/in/manassakis">Lefteris Manassakis</a></h3><ol class="hops"><li>Research engineer with us from 2015</li><li>Co-founder and COO, Code BGP</li></ol></article>
+</div>
+</div></section>
+
+<section class="band" id="roster"><div class="wrap">
+<div class="head"><h2>All alumni</h2><p><span id="nth2">51</span> BSc and MSc theses since 2015, plus the postdocs and engineers who built our systems. Names link to LinkedIn or a personal page.</p></div>
+<div class="tools"><input id="aq" type="search" placeholder="Search names and theses" aria-label="Search alumni"><div class="chips" id="achips"></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Year</th><th>Thesis or work</th></tr></thead><tbody id="alum"></tbody></table></div>
+</div></section>
+
+<section class="band" id="teaching" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>Teaching</h2><p>Fontas teaches networking to about 200 students a year at the Department of Computer Science of the University of Crete, from the core undergraduate course to graduate research training, and advises about eight theses at any time. Group members help teach the courses.</p></div>
+<div class="courses">
+<article class="course"><h3>Computer Networks</h3><p class="k">CS-335, undergraduate, spring</p><p>The department’s core networking course, with recorded lectures, three lab projects, two midterms and a team of eight teaching assistants, several from the group.</p><a href="https://www.csd.uoc.gr/~hy335b/">Course site</a></article>
+<article class="course"><h3>AI Coding Agents</h3><p class="k">CS-456, undergraduate, new in spring 2027</p><p>Teams build coding agents in four three-week sprints: language models, RAG and tool use, multi-agent systems, testing and CI/CD, security and the EU AI Act. Weekly quizzes and sprint demos replace the final exam, ending with a Demo Day.</p><a href="https://www.csd.uoc.gr/CSD/index.jsp?content=courses_catalog&amp;area_id=6&amp;lang=en&amp;course=284">Course description</a></article>
+<article class="course"><h3>Internet Measurements Laboratory</h3><p class="k">CS-459, undergraduate, autumn, new in 2025</p><p>Students measure the live Internet with Wireshark, RIPE Atlas, M-Lab, the Internet Yellow Pages and Shodan. Mini-tests instead of exams, and guest lectures.</p><a href="https://www.csd.uoc.gr/~hy459/">Course site</a></article>
+<article class="course"><h3>Introduction to Research in Computer Networks</h3><p class="k">CS-533, graduate, spring</p><p>Students read and present papers, write reviews and reproduce a published result. Created in 2016 as Security, Privacy and Intelligence on the Internet, taught with design thinking.</p><a href="https://www.csd.uoc.gr/~hy533/">Course site</a></article>
+</div>
+<p class="before">Fontas also created CS-436 Software-Defined Networks in 2014 and taught it with hands-on programming assignments until 2023; its recorded lectures are open on <a href="https://opencourses.uoc.gr/course/view.php?id=314&amp;lang=en">UoC OpenCourses</a>. Before Crete, he taught Communication Networks and Advanced Topics in Communication Networks at ETH Zurich, adding a software-defined networking curriculum in 2013, and the networking unit of the MSc programme at the Open University of Cyprus (2008–2011).</p>
+</div></section>
+
+<section class="band" id="publications" style="padding-top:0"><div class="wrap pn">
+<aside class="newsbox" id="news"><h2>News</h2><ol class="news">
+<li><time>Dec 2026</time><span><a href="blind-spots.html">Interactive maps</a> of mobile blind spots over the 2026 burnt areas, for South Crete and for 18 areas across Greece.</span></li>
+<li><time>Nov 2026</time><span>Our poster on open-source LLMs for leaked-file classification appeared at ACM CCS 2026.</span></li>
+<li><time>Sep 2026</time><span>Alumnus Savvas Kastanakis joined the University of Liège as an Assistant Professor.</span></li>
+<li><time>Jun 2026</time><span>GR-OTWatch, Stefanos Koukodimos’s BSc thesis platform, was a finalist at challenge4security in Athens.</span></li>
+<li><time>Oct 2025</time><span>Alumnus Petros Gigis completed his PhD at UCL.</span></li>
+<li><time>Oct 2025</time><span>“When Routes Speak Politics” appeared at the IMC 2025 PRIME workshop.</span></li>
+<li><time>Jun 2024</time><span>Our TMA 2024 paper measured how Russia’s invasion of Ukraine changed the Internet peering of both countries.</span></li>
+</ol></aside>
+<div><h2>Publications</h2><p class="small">A selection since 2014, newest first: <span id="pcount"></span>. The full list is on <a href="https://scholar.google.com/citations?user=pWyNwcMAAAAJ">Google Scholar</a>.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search title, author or venue" aria-label="Search publications"><div class="chips" id="pchips"></div></div>
+<ol class="pubs" id="publist"></ol></div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+<div><h2>Join us</h2>
+<p>We are looking for motivated people who want to do Internet research: PhD students, MSc and undergraduate thesis students, and research engineers. Good backgrounds include Internet routing, measurement, network security, 5G and wireless networks, and machine learning.</p>
+<p>Our students publish at venues such as ACM SIGCOMM, IMC and CCS, work with groups like CAIDA, TU Delft and Georgia Tech, and go on to faculty posts, doctorates abroad and startups.</p></div>
+<div><h3 style="margin-bottom:10px">How to apply</h3><ul>
+<li>Email your CV, transcripts and a short note on what you want to work on to <a href="mailto:fontas@ics.forth.gr">fontas@ics.forth.gr</a>.</li>
+<li>For a PhD, also apply to the <a href="https://www.csd.uoc.gr/">Department of Computer Science, University of Crete</a>.</li>
+<li>University of Crete students: ask about thesis topics in AI and networking, routing security, measurement and the Mini-Internet.</li></ul></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+<div class="head"><h2>Contact</h2><p>Visit us in Heraklion, Crete.</p></div>
+<div class="contact">
+<div><h3>FORTH</h3><p>Institute of Computer Science<br>Foundation for Research and Technology – Hellas<br>N. Plastira 100, Vassilika Vouton<br>70013 Heraklion, Greece</p></div>
+<div><h3>University of Crete</h3><p>Department of Computer Science<br>Voutes University Campus<br>70013 Heraklion, Greece</p></div>
+<div><h3>Email</h3><p><a href="mailto:fontas@ics.forth.gr">fontas@ics.forth.gr</a><br><a href="mailto:xd@csd.uoc.gr">xd@csd.uoc.gr</a></p></div>
+</div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><span>INSPIRE Group, FORTH-ICS and University of Crete, Heraklion</span><span><a href="https://github.com/FORTH-ICS-INSPIRE">GitHub</a>&nbsp;&nbsp; <a href="https://scholar.google.com/citations?user=pWyNwcMAAAAJ">Google Scholar</a></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const LI=n=>'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(n);
+const url=u=>!u?null:u.startsWith('L/')?'https://www.linkedin.com/in/'+u.slice(2):u;
+const who=(n,u)=>`<a href="${esc(url(u)||LI(n))}"${u?'':' title="Search LinkedIn"'}>${esc(n)}</a>`;
+const PUBS=[{"t": "Poster: Assessing Open-Source Large Language Models for Leaked File Classification", "y": 2026, "v": "ACM CCS (poster)", "a": ["Panagiotis Pallis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3830454.3846446"}, {"t": "When Routes Speak Politics", "y": 2025, "v": "IMC PRIME workshop", "a": ["Antonios Chatzivasileiou", "Loqman Salamatian", "Kevin Vermeulen", "Amreesh Phokeer", "Georgios Smaragdakis", "Xenofontas Dimitropoulos"], "u": null}, {"t": "A First Look into Long-lived BGP Zombies", "y": 2025, "v": "ACM IMC", "a": ["Iliana Xygkou", "Antonis Chariton", "Xenofontas Dimitropoulos", "Alberto Dainotti"], "u": "https://doi.org/10.1145/3730567.3764469"}, {"t": "How Russia's Invasion of Ukraine Impacted the Internet Peering of the Conflicted Countries", "y": 2024, "v": "TMA", "a": ["Antonios Chatzivasileiou", "Alexandros Kornilakis", "Katerina Lionta", "Georgios Nomikos", "Xenofontas Dimitropoulos", "Georgios Smaragdakis"], "u": "https://doi.org/10.23919/tma62044.2024.10559142"}, {"t": "Modeling the Age of Information in UAV-aided Wireless Networks", "y": 2022, "v": "IEEE CSCN", "a": ["Emmanouil Lakiotakis", "Nikolaos Pappas", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/cscn57023.2022.10051021"}, {"t": "Seven years in the life of Hypergiants' off-nets", "y": 2021, "v": "ACM SIGCOMM", "a": ["Petros Gigis", "Matt Calder", "Lefteris Manassakis", "George Nomikos", "Vasileios Kotronis", "Xenofontas Dimitropoulos", "Ethan Katz-Bassett", "Georgios Smaragdakis"], "u": "https://doi.org/10.1145/3452296.3472928", "award": "Best Paper Award", "n": "Best Paper Award"}, {"t": "O Peer, Where Art Thou? Uncovering Remote Peering Interconnections at IXPs", "y": 2020, "v": "IEEE/ACM ToN", "a": ["Vasileios Giotsas", "George Nomikos", "Vasileios Kotronis", "Pavlos Sermpezis", "Petros Gigis", "Lefteris Manassakis", "Christoph Dietzel", "Stavros Konstantaras", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/tnet.2020.3025945"}, {"t": "Joint Optimization of UAV Placement and Caching under Battery Constraints in UAV-aided Small-Cell Networks", "y": 2019, "v": "ACM SIGCOMM workshop", "a": ["Emmanouil Lakiotakis", "Pavlos Sermpezis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3341568.3342106"}, {"t": "Detecting Network Disruptions At Colocation Facilities", "y": 2019, "v": "IEEE INFOCOM", "a": ["Alexandros Milolidakis", "Romain Fontugne", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/infocom.2019.8737615"}, {"t": "ARTEMIS: Neutralizing BGP Hijacking Within a Minute", "y": 2018, "v": "IEEE/ACM ToN", "a": ["Pavlos Sermpezis", "Vasileios Kotronis", "Petros Gigis", "Xenofontas Dimitropoulos", "Danilo Cicalese", "Alistair King", "Alberto Dainotti"], "u": "https://doi.org/10.1109/tnet.2018.2869798"}, {"t": "Improving networked music performance systems using application‐network collaboration", "y": 2018, "v": "Concurrency & Computation: P&E", "a": ["Emmanouil Lakiotakis", "Christos Liaskos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1002/cpe.4730"}, {"t": "CABaRet: Leveraging Recommendation Systems for Mobile Edge Caching", "y": 2018, "v": "ACM SIGCOMM workshop", "a": ["Savvas Kastanakis", "Pavlos Sermpezis", "Vasileios Kotronis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3229556.3229563"}, {"t": "A Survey among Network Operators on BGP Prefix Hijacking", "y": 2018, "v": "ACM SIGCOMM CCR", "a": ["Pavlos Sermpezis", "Vasileios Kotronis", "Alberto Dainotti", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3211852.3211862"}, {"t": "Shortcuts through colocation facilities", "y": 2017, "v": "ACM IMC", "a": ["Vasileios Kotronis", "George Nomikos", "Lefteris Manassakis", "Dimitris Mavrommatis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3131365.3131388"}, {"t": "Characterizing User-to-User Connectivity with RIPE Atlas", "y": 2017, "v": "ACM/IRTF ANRW", "a": ["Petros Gigis", "Vasileios Kotronis", "Emile Aben", "Stephen D. Strowes", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3106328.3106332"}, {"t": "Application-network collaboration using SDN for ultra-low delay teleorchestras", "y": 2017, "v": "IEEE ISCC", "a": ["Emmanouil Lakiotakis", "Christos Liaskos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/iscc.2017.8024507"}, {"t": "Can SDN accelerate BGP convergence?— A performance analysis of inter-domain routing centralization", "y": 2017, "v": "IFIP Networking", "a": ["Pavlos Sermpezis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.23919/ifipnetworking.2017.8264834"}, {"t": "SDN-based local mobility management with X2-interface in femtocell networks", "y": 2017, "v": "IEEE CAMAD", "a": ["Tewelde Degefa Assefa", "Rashedul Hoque", "Elias Tragos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/camad.2017.8031628"}, {"t": "Re-mapping the Internet: Bring the IXPs into play", "y": 2017, "v": "IEEE INFOCOM Workshops", "a": ["George Nomikos", "Pavlos Sermpezis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/infcomw.2017.8116497"}, {"t": "Poster abstract: SDN-based handover management in enterprise networked femtocells with X2-forwarding scheme", "y": 2017, "v": "IEEE INFOCOM Workshops", "a": ["Tewelde Degefa Assefa", "Rashedul Hoque", "Elias Tragos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/infcomw.2017.8116541"}, {"t": "Backpressure on the Backbone: A Lightweight, Non-Intrusive Traffic Engineering Approach", "y": 2016, "v": "IEEE TNSM", "a": ["Christos Liaskos", "Xenofontas Dimitropoulos", "Leandros Tassiulas"], "u": "https://doi.org/10.1109/tnsm.2016.2631477"}, {"t": "traIXroute: Detecting IXPs in traceroute paths", "y": 2016, "v": "arXiv preprint", "a": ["George Nomikos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.48550/arxiv.1611.03895"}, {"t": "Inter-domain SDN: Analysing the Effects of Routing Centralization on BGP Convergence Time", "y": 2016, "v": "ACM SIGMETRICS PER", "a": ["Pavlos Sermpezis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/3003977.3003988"}, {"t": "Digital discrimination: Political bias in Internet service provision across ethnic groups", "y": 2016, "v": "Science", "a": ["Nils B. Weidmann", "Suso Benitez-Baleato", "Philipp Hunziker", "Eduard Glatz", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1126/science.aaf5062"}, {"t": "ARTEMIS: Real-Time Detection and Automatic Mitigation for BGP Prefix Hijacking", "y": 2016, "v": "ACM SIGCOMM", "a": ["Gavriil Chaviaras", "Petros Gigis", "Pavlos Sermpezis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/2934872.2959078"}, {"t": "Lost in Space: Improving Inference of IPv4 Address Space Utilization", "y": 2016, "v": "IEEE JSAC", "a": ["Alberto Dainotti", "Karyn Benson", "Alistair King", "Bradley Huffaker", "Eduard Glatz", "Xenofontas Dimitropoulos", "Philipp Richter", "Alessandro Finamore", "Alex C. Snoeren"], "u": "https://doi.org/10.1109/jsac.2016.2559218"}, {"t": "On the Interplay of Link-Flooding Attacks and Traffic Engineering", "y": 2016, "v": "ACM SIGCOMM CCR", "a": ["Dimitrios Gkounis", "Vasileios Kotronis", "Christos Liaskos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/2935634.2935636"}, {"t": "A novel framework for modeling and mitigating distributed link flooding attacks", "y": 2016, "v": "IEEE INFOCOM", "a": ["Christos Liaskos", "Vasileios Kotronis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/infocom.2016.7524507"}, {"t": "A Comparative Look into Public IXP Datasets", "y": 2016, "v": "ACM SIGCOMM CCR", "a": ["Rowan Klöti", "Bernhard Ager", "Vasileios Kotronis", "George Nomikos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/2875951.2875955"}, {"t": "Routing centralization across domains via SDN: A model and emulation framework for BGP evolution", "y": 2015, "v": "Computer Networks", "a": ["Vasileios Kotronis", "Adrian Gämperli", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1016/j.comnet.2015.07.015"}, {"t": "Investigating the Potential of the Inter-IXP Multigraph for the Provisioning of Guaranteed End-to-End Services", "y": 2015, "v": "ACM SIGMETRICS", "a": ["Vasileios Kotronis", "Rowan Klöti", "Matthias Rost", "Panagiotis Georgopoulos", "Bernhard Ager", "Stefan Schmid", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/2745844.2745877"}, {"t": "How Dangerous Is Internet Scanning? A Measurement Study of the Aftermath of an Internet-Wide Scan", "y": 2015, "v": "LNCS (PAM)", "a": ["Elias Raftopoulos", "Eduard Glatz", "Xenofontas Dimitropoulos", "Alberto Dainotti"], "u": "https://doi.org/10.1007/978-3-319-17172-2_11"}, {"t": "Transparent Estimation of Internet Penetration from Network Observations", "y": 2015, "v": "LNCS (PAM)", "a": ["Suso Benitez-Baleato", "Nils B. Weidmann", "Petros Gigis", "Xenofontas Dimitropoulos", "Eduard Glatz", "Brian Trammell"], "u": "https://doi.org/10.1007/978-3-319-15509-8_17"}, {"t": "Design and Development of Software Defined Metamaterials for Nanonetworks", "y": 2015, "v": "IEEE Circuits & Systems Mag.", "a": ["Christos Liaskos", "Ageliki Tsioliaridou", "Andreas Pitsillides", "Ian Fuat Akyildiz", "Nikolaos V. Kantartzis", "Antonios X. Lalas", "Xenofontas Dimitropoulos", "Sotiris Ioannidis", "Maria Kafesaki", "Costas M. Soukoulis"], "u": "https://doi.org/10.1109/mcas.2015.2484098"}, {"t": "Towards Defeating the Crossfire Attack using SDN", "y": 2014, "v": "arXiv preprint", "a": ["Dimitrios Gkounis", "Vasileios Kotronis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.48550/arxiv.1412.2013"}, {"t": "IDS Alert Correlation in the Wild With EDGe", "y": 2014, "v": "IEEE JSAC", "a": ["Elias Raftopoulos", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1109/jsac.2014.2358834"}, {"t": "Evaluating the effect of centralization on routing convergence on a hybrid BGP-SDN emulation framework", "y": 2014, "v": "ACM SIGCOMM", "a": ["Adrian Gämperli", "Vasileios Kotronis", "Xenofontas Dimitropoulos"], "u": "https://doi.org/10.1145/2619239.2631458"}];
+const TEAM=[
+['Emmanouil (Manos) Lakiotakis','PhD','UAV-aided wireless networks and SDN'],
+['Antonios Chatzivasiliou','PhD','Classifying Internet autonomous systems','L/antonis-chatzivasiliou-658872181'],
+['Panagiotis Pallis','MSc','Open-source LLMs for leaked-file classification'],
+['Apostolos Ziliachovinos','MSc','5G base stations for AEGIS and agentic network operations'],
+['Christina Papachristoudi','MSc','Agentic Mini-Internet'],
+['Pavlos Grigoriadis','MSc','Agentic Mini-Internet'],
+['Meletios Vasileiadis','MSc','Joined in October 2026'],
+['Christina Kanava','BSc thesis','Extending WiresharkMCP'],
+['Eva Mavrantonaki','BSc thesis','Satellite Internet measurements']];
+const ALUM=[
+['Christos Liaskos','Postdoc','2014–','Programmable metasurfaces (VisorSurf); now Associate Professor, University of Ioannina','https://www.cse.uoi.gr/~cliaskos/'],
+['Vasileios Kotronis','Postdoc','2016–','ARTEMIS; co-founder and CTO of Code BGP','L/vasileios-kotronis-2b269b5b'],
+['Pavlos Sermpezis','Postdoc','2015–2020','ARTEMIS, BGP hijacking and edge caching; now at Measurement Lab (M-Lab)','https://sites.google.com/site/pavlossermpezis/'],
+['Ioanna Papafili','Postdoc','2015–2016','','http://nes.aueb.gr/iopapafi.html'],
+['George Nomikos','Research engineer','2014–','IXPs, remote peering and colocation','L/georgenomikos'],
+['Lefteris Manassakis','Research engineer','2015–','Co-founder and COO of Code BGP','L/manassakis'],
+['Dimitris Mavrommatis','Research engineer','2018–','ARTEMIS'],
+['Petros Gigis','Research engineer','2018–','Hypergiants’ off-nets; now PhD, UCL','https://www.pgigis.net'],
+['Dimitrios Gkounis','Research engineer','2014–2015','','https://www.linkedin.com/profile/view?id=170356555'],
+['Alexandros Kornilakis','Software engineer','','Internet peering in the war in Ukraine (TMA 2024)','L/kornilak/'],
+['Petroula Karagianni','Research staff','','','L/petroulakaragianni'],
+['Tewelde Degefa Assefa','PhD researcher','','Marie Skłodowska-Curie researcher, WiVi-2020','L/tewelde1'],
+['George Eptaminitakis','MSc',2022,'BPHS: A BGP Prefix Hijacking Simulation Tool Supporting RPKI filtering','L/george-eptaminitakis-5702ab1ba/'],
+['Antonios Chatzivasiliou','MSc',2021,'P4Debugger: Tracing through Network Changes with Table-Version Packet Tainting','L/antonis-chatzivasiliou-658872181'],
+['Konstantinos Arakadakis','MSc',2021,'Multiplatform incremental OTAP strategy for resource-constrained IoT devices','L/konstantinos-arakadakis-a73931118/'],
+['Savvas Kastanakis','MSc',2020,'Evaluation of Network-aware Recommendation Systems in Realistic Settings'],
+['Nikolaos Karamalegkos','MSc',2019,'A middleware platform for IoT devices'],
+['Alexandros Milolidakis','MSc',2018,'Detecting Traffic Anomalies At Colocation Facilities'],
+['Dimitris Mavrommatis','MSc',2018,'ARTEMI-ONOS: SDN-based Real-Time Detection and Automatic Mitigation of BGP Prefix Hijacking'],
+['Petros Gigis','MSc',2018,'Measuring the Internet Connectivity Between User Populations Using Active Measurement Approaches','https://www.pgigis.net'],
+['Ioannis Papoutsidakis','MSc',2018,'Linear Coding for the Gaussian Multiple Access Channel that achieves Sum Capacity'],
+['Emmanouil Lakiotakis','MSc',2017,'SDN-based Application-Network Collaboration for Low-Latency Networked Music Performance Systems'],
+['Michalis Bamiedakis','MSc',2017,'Farcast: Improving Forecasting Accuracy via SDN'],
+['Georgios Vardakis','MSc',2017,'METAL: Multiple Emitters Tracking And Localization system'],
+['Konstantinos Triantafilakis','MSc',2017,'Phasma: An Automatic Modulation Classification System Based on Random Forest'],
+['Georgios Tsirakakis','MSc','',''],
+['Isidoros Chatzichrysos','BSc',2026,'NLQ4IYP: A Text-to-Cypher Agent and Evaluation Pipeline for the Internet Yellow Pages Knowledge Graph'],
+['Aikaterini Kourpa','BSc',2026,'Backend Architecture and Automation for the SaaS Mini-Internet Platform'],
+['Ioanna Manolitsi','BSc',2026,'Interactive Web Interface for the SaaS Mini-Internet Platform'],
+['Stefanos Koukodimos','BSc',2026,'GR-OTWatch: monitoring Internet-exposed OT, IoT and data-store services in Greece'],
+['Anastasia Lora','BSc',2026,'Passive fingerprinting of small language models from network traffic'],
+['Ioannis Thalassinos','BSc',2026,'A virtual wallet for the Mini-Internet platform'],
+['Anastasia Dourou','BSc',2026,'WiresharkMCP'],
+['Meletios Vasileiadis','BSc',2026,'Model fingerprinting'],
+['Giorgos Goupos','BSc',2025,'An autograder for the Mini-Internet'],
+['Aristomenis Zagakos','BSc',2025,'ARTEMIS'],
+['Christina Papachristoudi','BSc',2025,'An authorization framework for IoT with decentralized identifiers and verifiable credentials'],
+['Pavlos Grigoriadis','BSc',2025,'An over-the-air programming module for the Zephyr OS'],
+['Melina Petousaki','BSc',2024,'ARTEMIS Lite'],
+['Aikaterini Lionta','BSc',2023,''],
+['Ioakeim Nikoloudakis','BSc',2023,'Renewing traIXroute'],
+['Andreas Siskos','BSc',2021,''],
+['Dimitris Karathanasis','BSc',2020,''],
+['George Eptaminitakis','BSc',2020,'','L/george-eptaminitakis-5702ab1ba/'],
+['George Moudatsakis','BSc',2020,'BGP wedgie detection over ONOS'],
+['Eleftheria Plevridi','BSc',2020,'An Android application for a smart-product project at FORTH'],
+['Vasilis Petropoulos','BSc',2019,'','L/vasilis-petropoulos-85b9a51b9/'],
+['Ilias Sfyrakis','BSc',2019,'Interdomain Routing Blockchain'],
+['Alexandros Ntotsikas','BSc',2018,'Network automation: configuring access control lists'],
+['Konstantinos Arakadakis','BSc',2018,'Comparison of BGP Hijacking Detection Systems','L/konstantinos-arakadakis-a73931118/'],
+['Savvas Kastanakis','BSc',2018,'On Building a Youtube Caching and Recommendation System for Android Devices'],
+['Christos Kadigkos','BSc',2018,'Red Pitaya Implementation of Baseband Sweep Phase Difference Detector'],
+['Elias Matzelios','BSc',2017,'Fortifying Network Topologies Against DDoS Attacks Using Optimization Algorithms'],
+['Michael Vassalos','BSc',2017,'GPU-based Real-Time Spectrum Analyzer User Interface Implementation'],
+['Georgios Floros','BSc',2017,'FPGA Implementation for the PCI-e Communication Support in SDR Card'],
+['Gavriil Chaviaras','BSc',2016,'Minilogic: Graphical Environment for Managing SDN Simulations','http://www.csd.uoc.gr/~gavchav'],
+['Nestoras Sdoukos','BSc',2016,'GPU-based Real-time Spectrum Analyzer Implementation'],
+['Louka Kovatsevic','BSc',2016,'Implementation of Sensor Measurements Collector'],
+['Petros Gigis','BSc',2015,'Internet Penetration Estimation Based on Internet Measurements','https://www.pgigis.net'],
+['Anastasia Ntagianta','BSc',2015,'Outdoor Sensor Network Set-up and Experiment'],
+['Nikolaos Stefanou','BSc',2015,'Indoor Sensor Network Set-up and Experiment'],
+['Antonios Tzougkarakis','BSc',2015,'SDR-based Sensor Network Development'],
+['Zisis Orfanidis','BSc','','']];
+
+const ST=[...$('vr').children].map(li=>[+li.dataset.y,li.lastChild.textContent.trim()]);
+const Y0=2013.5,Y1=2026.5,up=$('up'),dn=$('dn'),rail=$('rail');
+const drawRoute=()=>{const W=rail.clientWidth;if(!W)return;const gap=20,w=Math.min(240,(W-3*gap)/4),X=y=>(y-Y0)/(Y1-Y0)*W;
+let h='';for(let y=2014;y<=2026;y++)h+=`<i class="tick" style="left:${X(y)}px"></i>`;
+const rows=[[],[]];
+ST.forEach((s,i)=>{const x=X(s[0]);rows[i%2].push({y:s[0],t:s[1],x});h+=`<i class="stem ${i%2?'d':'u'}" style="left:${x}px"></i><i class="st${i===ST.length-1?' now':''}" style="left:${x}px"></i>`});
+rail.innerHTML=h+'<i class="pkt"></i>';
+[up,dn].forEach((row,k)=>{const r=rows[k],L=[],n=r.length;
+r.forEach((o,j)=>{L[j]=Math.max(o.x-18,j?L[j-1]+w+gap:0)});
+for(let j=n-1;j>=0;j--)L[j]=Math.max(0,Math.min(L[j],j===n-1?W-w:L[j+1]-w-gap));
+row.innerHTML=r.map((o,j)=>`<div class="lab" style="left:${L[j]}px;width:${w}px"><b>${o.y}</b>${esc(o.t)}</div>`).join('');
+row.style.height=Math.max(0,...[...row.children].map(c=>c.offsetHeight))+'px'})};
+const routeObs=new ResizeObserver(drawRoute);routeObs.observe(rail);
+
+$('team').innerHTML=TEAM.map(r=>`<tr><td data-l="Name">${who(r[0],r[3])}</td><td data-l="Level" class="num">${esc(r[1])}</td><td data-l="Working on">${esc(r[2])}</td></tr>`).join('');
+
+const isThesis=r=>r[1]==='MSc'||r[1]==='BSc';
+const nth=ALUM.filter(isThesis).length;$('nth').textContent=nth;$('nth2').textContent=nth;
+const AK=[['all','All'],['res','Postdocs and engineers'],['MSc','MSc'],['BSc','BSc']];
+let ak='all';
+const ach=$('achips'),aq=$('aq'),ab=$('alum');
+ach.innerHTML=AK.map(([k,v],i)=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
+const drawAlum=()=>{const s=aq.value.trim().toLowerCase();
+const rows=ALUM.filter(r=>(ak==='all'||(ak==='res'?!isThesis(r):r[1]===ak))&&(!s||(r[0]+' '+r[3]).toLowerCase().includes(s)));
+ab.innerHTML=rows.map(r=>`<tr><td data-l="Name">${who(r[0],r[4])}</td><td data-l="Role">${esc(r[1])}</td><td data-l="Year" class="num">${esc(r[2])}</td><td data-l="Thesis or work">${esc(r[3])}</td></tr>`).join('')||'<tr><td colspan="4">No one matches that search.</td></tr>'};
+ach.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ak=b.dataset.k;for(const c of ach.children)c.setAttribute('aria-pressed',c===b);drawAlum()});
+aq.addEventListener('input',drawAlum);drawAlum();
+
+const PK=[['all','All'],['recent','Since 2020'],['routing','Routing security'],['ixp','Interconnection']];
+const kw={routing:/bgp|hijack|artemis|zombie|routing/i,ixp:/ixp|peering|colocation|off-net|interconnect/i};
+let pk='all';
+const pch=$('pchips'),q=$('q'),list=$('publist');
+pch.innerHTML=PK.map(([k,v],i)=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${i===0}">${v}</button>`).join('');
+const drawPubs=()=>{const s=q.value.trim().toLowerCase();
+const rows=PUBS.filter(p=>(pk==='all'||(pk==='recent'?p.y>=2020:kw[pk].test(p.t)))&&(!s||(p.t+' '+p.a.join(' ')+' '+p.v).toLowerCase().includes(s)));
+let y=0,h='';
+for(const p of rows){if(p.y!==y){y=p.y;h+=`<li class="yr">${esc(y)}</li>`}
+const au=p.a.map(a=>/Dimitropoulos/.test(a)?`<b>${esc(a)}</b>`:esc(a)).join(', ');
+h+=`<li class="pub"><span class="pt">${p.u?`<a href="${esc(p.u)}">${esc(p.t)}</a>`:esc(p.t)}${p.n?`<span class="aw">${esc(p.n)}</span>`:''}</span><span class="pa">${au}</span><span class="pv">${esc(p.v)}, ${esc(p.y)}</span></li>`}
+list.innerHTML=h||'<li class="pub">No papers match that search.</li>';
+$('pcount').textContent=rows.length===PUBS.length?`${PUBS.length} papers`:`${rows.length} of ${PUBS.length} papers shown`};
+pch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pk=b.dataset.k;for(const c of pch.children)c.setAttribute('aria-pressed',c===b);drawPubs()});
+q.addEventListener('input',drawPubs);drawPubs();
+}
+</script>
+</body>
+</html>
