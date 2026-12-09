@@ -308,7 +308,7 @@ footer a{color:#fff}
 <div class="head"><h2>People</h2><p>INSPIRE is based at the Institute of Computer Science of FORTH and the Department of Computer Science of the University of Crete, in Heraklion.</p></div>
 <div class="pi">
 <div><h3>Xenofontas (Fontas) Dimitropoulos</h3><p class="role">Professor of Computer Science at the University of Crete, and founder and leader of INSPIRE.</p>
-<p class="pl"><a href="https://www.linkedin.com/in/xenofontasdimitropoulos/">LinkedIn</a><a href="https://scholar.google.com/citations?user=pWyNwcMAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0003-2600-7633">ORCID</a></p></div>
+<p class="pl"><a href="https://scholar.google.com/citations?user=pWyNwcMAAAAJ">Google Scholar</a><a href="https://orcid.org/0000-0003-2600-7633">ORCID</a></p></div>
 <div><p>Fontas received his PhD from Georgia Tech in 2006. At CAIDA he designed heuristics for inferring the business relationships between autonomous systems and introduced AS Rank, the AS Relationships dataset and an AS taxonomy, which the community still uses. At IBM Research Zurich he worked on traffic anomaly detection and network economics, contributing to the Aurora traffic-profiling system that moved into IBM Tivoli. From 2008 to 2013 he was a lecturer and senior researcher at ETH Zurich, supervising PhD theses on network monitoring, software-defined networking, privacy and security.</p>
 <p>In 2014 he joined the University of Crete and founded INSPIRE at FORTH; he became Associate Professor in 2019 and Professor in 2024. He has led three ERC grants, and the group received the ACM SIGCOMM 2021 Best Paper Award. In 2021 he co-founded Code BGP with two group members, Vasileios Kotronis and Lefteris Manassakis, to monitor Internet routing worldwide from hundreds of vantage points, backed by Marathon VC. He was its CEO until its acquisition in 2023.</p>
 <p class="small">Earlier recognition: best paper awards at PAM 2006 and the IEEE S&amp;P Workshop on Cyber Crime 2013, an IBM Invention Achievement Award (2008, three US patents), a Marie Curie International Reintegration Grant (2007) and a Fulbright scholarship (2001).</p></div>
@@ -321,16 +321,16 @@ footer a{color:#fff}
 <div class="head"><h2>Alumni</h2><p>Our students and researchers went on to faculty posts, doctorates at leading universities, and a company of their own.</p></div>
 <div class="now">
 <article><h3><a href="https://www.cse.uoi.gr/~cliaskos/">Christos Liaskos</a></h3><ol class="hops"><li>Postdoc with us from 2014</li><li>His 2018 paper on software-controlled metasurfaces, written at FORTH, has 1,500+ citations</li><li>Associate Professor, University of Ioannina</li></ol></article>
-<article><h3><a href="https://www.linkedin.com/search/results/people/?keywords=Savvas%20Kastanakis">Savvas Kastanakis</a></h3><ol class="hops"><li>BSc 2018 and MSc 2020 with us</li><li>PhD, Lancaster University, 2024</li><li>Assistant Professor, University of Liège</li></ol></article>
+<article><h3>Savvas Kastanakis</h3><ol class="hops"><li>BSc 2018 and MSc 2020 with us</li><li>PhD, Lancaster University, 2024</li><li>Assistant Professor, University of Liège</li></ol></article>
 <article><h3><a href="https://www.pgigis.net">Petros Gigis</a></h3><ol class="hops"><li>BSc 2015 and MSc 2018, then research engineer</li><li>PhD, University College London, 2025</li><li>Leads OpenPenny, funded by the RIPE NCC Community Projects Fund</li></ol></article>
 <article><h3><a href="https://sites.google.com/site/pavlossermpezis/">Pavlos Sermpezis</a></h3><ol class="hops"><li>Postdoc with us for five years from 2015; first author of ARTEMIS (ToN 2018)</li><li>Postdoc at Aristotle University of Thessaloniki; PI of AI4NetMon, funded by the RIPE NCC</li><li>Now at Measurement Lab (M-Lab)</li></ol></article>
-<article><h3><a href="https://www.linkedin.com/in/vasileios-kotronis-2b269b5b">Vasileios Kotronis</a></h3><ol class="hops"><li>Postdoc with us from 2016</li><li>Co-founder and CTO, Code BGP</li></ol></article>
-<article><h3><a href="https://www.linkedin.com/in/manassakis">Lefteris Manassakis</a></h3><ol class="hops"><li>Research engineer with us from 2015</li><li>Co-founder and COO, Code BGP</li></ol></article>
+<article><h3>Vasileios Kotronis</h3><ol class="hops"><li>Postdoc with us from 2016</li><li>Co-founder and CTO, Code BGP</li></ol></article>
+<article><h3>Lefteris Manassakis</h3><ol class="hops"><li>Research engineer with us from 2015</li><li>Co-founder and COO, Code BGP</li></ol></article>
 </div>
 </div></section>
 
 <section class="band" id="roster"><div class="wrap">
-<div class="head"><h2>All alumni</h2><p><span id="nth2">51</span> BSc and MSc theses since 2015, plus the postdocs and engineers who built our systems. Names link to LinkedIn or a personal page.</p></div>
+<div class="head"><h2>All alumni</h2><p><span id="nth2">51</span> BSc and MSc theses since 2015, plus the postdocs and engineers who built our systems.</p></div>
 <div class="tools"><input id="aq" type="search" placeholder="Search names and theses" aria-label="Search alumni"><div class="chips" id="achips"></div></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Role</th><th>Year</th><th>Thesis or work</th></tr></thead><tbody id="alum"></tbody></table></div>
 </div></section>
@@ -386,13 +386,12 @@ footer a{color:#fff}
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const LI=n=>'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(n);
-const url=u=>!u?null:u.startsWith('L/')?'https://www.linkedin.com/in/'+u.slice(2):u;
-const who=(n,u)=>`<a href="${esc(url(u)||LI(n))}"${u?'':' title="Search LinkedIn"'}>${esc(n)}</a>`;
+const url=u=>u&&/^https?:\/\//.test(u)?u:null;
+const who=(n,u)=>url(u)?`<a href="${esc(url(u))}">${esc(n)}</a>`:esc(n);
 const PUBS=__PUBS__;
 const TEAM=[
 ['Emmanouil (Manos) Lakiotakis','PhD','UAV-aided wireless networks and SDN'],
-['Antonios Chatzivasiliou','PhD','Classifying Internet autonomous systems','L/antonis-chatzivasiliou-658872181'],
+['Antonios Chatzivasiliou','PhD','Classifying Internet autonomous systems'],
 ['Panagiotis Pallis','MSc','Open-source LLMs for leaked-file classification'],
 ['Apostolos Ziliachovinos','MSc','5G base stations for AEGIS and agentic network operations'],
 ['Christina Papachristoudi','MSc','Agentic Mini-Internet'],
@@ -402,20 +401,20 @@ const TEAM=[
 ['Eva Mavrantonaki','BSc thesis','Satellite Internet measurements']];
 const ALUM=[
 ['Christos Liaskos','Postdoc','2014–','Programmable metasurfaces (VisorSurf); now Associate Professor, University of Ioannina','https://www.cse.uoi.gr/~cliaskos/'],
-['Vasileios Kotronis','Postdoc','2016–','ARTEMIS; co-founder and CTO of Code BGP','L/vasileios-kotronis-2b269b5b'],
+['Vasileios Kotronis','Postdoc','2016–','ARTEMIS; co-founder and CTO of Code BGP'],
 ['Pavlos Sermpezis','Postdoc','2015–2020','ARTEMIS, BGP hijacking and edge caching; now at Measurement Lab (M-Lab)','https://sites.google.com/site/pavlossermpezis/'],
 ['Ioanna Papafili','Postdoc','2015–2016','','http://nes.aueb.gr/iopapafi.html'],
-['George Nomikos','Research engineer','2014–','IXPs, remote peering and colocation','L/georgenomikos'],
-['Lefteris Manassakis','Research engineer','2015–','Co-founder and COO of Code BGP','L/manassakis'],
+['George Nomikos','Research engineer','2014–','IXPs, remote peering and colocation'],
+['Lefteris Manassakis','Research engineer','2015–','Co-founder and COO of Code BGP'],
 ['Dimitris Mavrommatis','Research engineer','2018–','ARTEMIS'],
 ['Petros Gigis','Research engineer','2018–','Hypergiants’ off-nets; now PhD, UCL','https://www.pgigis.net'],
-['Dimitrios Gkounis','Research engineer','2014–2015','','https://www.linkedin.com/profile/view?id=170356555'],
-['Alexandros Kornilakis','Software engineer','','Internet peering in the war in Ukraine (TMA 2024)','L/kornilak/'],
-['Petroula Karagianni','Research staff','','','L/petroulakaragianni'],
-['Tewelde Degefa Assefa','PhD researcher','','Marie Skłodowska-Curie researcher, WiVi-2020','L/tewelde1'],
-['George Eptaminitakis','MSc',2022,'BPHS: A BGP Prefix Hijacking Simulation Tool Supporting RPKI filtering','L/george-eptaminitakis-5702ab1ba/'],
-['Antonios Chatzivasiliou','MSc',2021,'P4Debugger: Tracing through Network Changes with Table-Version Packet Tainting','L/antonis-chatzivasiliou-658872181'],
-['Konstantinos Arakadakis','MSc',2021,'Multiplatform incremental OTAP strategy for resource-constrained IoT devices','L/konstantinos-arakadakis-a73931118/'],
+['Dimitrios Gkounis','Research engineer','2014–2015',''],
+['Alexandros Kornilakis','Software engineer','','Internet peering in the war in Ukraine (TMA 2024)'],
+['Petroula Karagianni','Research staff','',''],
+['Tewelde Degefa Assefa','PhD researcher','','Marie Skłodowska-Curie researcher, WiVi-2020'],
+['George Eptaminitakis','MSc',2022,'BPHS: A BGP Prefix Hijacking Simulation Tool Supporting RPKI filtering'],
+['Antonios Chatzivasiliou','MSc',2021,'P4Debugger: Tracing through Network Changes with Table-Version Packet Tainting'],
+['Konstantinos Arakadakis','MSc',2021,'Multiplatform incremental OTAP strategy for resource-constrained IoT devices'],
 ['Savvas Kastanakis','MSc',2020,'Evaluation of Network-aware Recommendation Systems in Realistic Settings'],
 ['Nikolaos Karamalegkos','MSc',2019,'A middleware platform for IoT devices'],
 ['Alexandros Milolidakis','MSc',2018,'Detecting Traffic Anomalies At Colocation Facilities'],
@@ -444,13 +443,13 @@ const ALUM=[
 ['Ioakeim Nikoloudakis','BSc',2023,'Renewing traIXroute'],
 ['Andreas Siskos','BSc',2021,''],
 ['Dimitris Karathanasis','BSc',2020,''],
-['George Eptaminitakis','BSc',2020,'','L/george-eptaminitakis-5702ab1ba/'],
+['George Eptaminitakis','BSc',2020,''],
 ['George Moudatsakis','BSc',2020,'BGP wedgie detection over ONOS'],
 ['Eleftheria Plevridi','BSc',2020,'An Android application for a smart-product project at FORTH'],
-['Vasilis Petropoulos','BSc',2019,'','L/vasilis-petropoulos-85b9a51b9/'],
+['Vasilis Petropoulos','BSc',2019,''],
 ['Ilias Sfyrakis','BSc',2019,'Interdomain Routing Blockchain'],
 ['Alexandros Ntotsikas','BSc',2018,'Network automation: configuring access control lists'],
-['Konstantinos Arakadakis','BSc',2018,'Comparison of BGP Hijacking Detection Systems','L/konstantinos-arakadakis-a73931118/'],
+['Konstantinos Arakadakis','BSc',2018,'Comparison of BGP Hijacking Detection Systems'],
 ['Savvas Kastanakis','BSc',2018,'On Building a Youtube Caching and Recommendation System for Android Devices'],
 ['Christos Kadigkos','BSc',2018,'Red Pitaya Implementation of Baseband Sweep Phase Difference Detector'],
 ['Elias Matzelios','BSc',2017,'Fortifying Network Topologies Against DDoS Attacks Using Optimization Algorithms'],
