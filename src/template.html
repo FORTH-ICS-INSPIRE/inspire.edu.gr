@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INSPIRE Group</title>
-<meta name="claude:search" content="Website of a university research group on Internet security, routing, measurement and AI networking. Visitors scan research themes drawn as icons, a 5G line-of-sight map of burnt land with a frequency switch, landmark projects on a timeline, the ARTEMIS console, awards, team, a theses-per-year chart, courses, papers and news, and find how to join. A deep blue header carries a route-map timeline with a travelling packet. Similar to an academic lab homepage.">
+<meta name="claude:search" content="Website of a university research group on Internet security, routing, measurement and AI networking. Visitors scan research themes drawn as icons, landmark projects on a timeline, the ARTEMIS console, awards, team, a theses-per-year chart, courses, papers and news, and find how to join. A deep blue header carries a route-map timeline with a travelling packet. Similar to an academic lab homepage.">
 <meta name="description" content="INSPIRE: Internet Security, Privacy and Intelligence Research at FORTH and the University of Crete, Heraklion, Greece.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -352,37 +352,17 @@ footer a{color:#fff}
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Internet and society</h3><p>How politics, conflict and inequality show up in networks.</p><p class="tags"><span class="pill">Science 2016</span><span class="pill">TMA 2024</span><span class="pill">IMC PRIME 2025</span><span class="pill">IPEN</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>AI on the network</h3><p>Recognising AI models and agents in encrypted traffic, and AI that helps run networks.</p><p class="tags"><span class="pill">AI traffic fingerprinting</span><span class="pill">WiresharkMCP</span><span class="pill">Agentic Mini-Internet</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Security of AI and data</h3><p>Attacks on AI agents, privacy in assistants, and sensitive files left open in the cloud.</p><p class="tags"><span class="pill">CCS 2026 poster</span><span class="pill">GR-OTWatch</span></p></article>
-<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, and coverage over burnt land.</p><p class="tags"><span class="pill">AEGIS</span><a class="pill" href="#los">5G line of sight</a></p></article>
+<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, and coverage over burnt land.</p><p class="tags"><span class="pill">AEGIS</span><a class="pill" href="blind-spots.html">5G line of sight</a></p></article>
 </div>
 <p class="earlier">Earlier: software-defined inter-domain routing, link-flooding attacks, IPv4 address-space use and programmable metasurfaces.</p>
 </div></section>
 
-<section class="band blue" id="los"><div class="wrap">
-<div class="head"><h2>5G line of sight over burnt land</h2><p>From every mobile antenna in southern Crete, we traced line of sight over the terrain to the land burnt in the 2026 fires. 5G at 3.5 GHz reaches less far, so the blind spots grow.</p></div>
-<div class="losbar">
-<div class="seg" id="seg" role="group" aria-label="Frequency and range"><button type="button" class="segb" data-k="lo" aria-pressed="true">700–800 MHz, 10 km</button><button type="button" class="segb" data-k="hi" aria-pressed="false">5G 3.5 GHz, 3 km</button></div>
-<p class="key"><span><i class="sw blind"></i>No antenna in line of sight</span><span><i class="sw ant"></i>Antenna, coloured by operator</span><span><i class="sw burnt"></i>Burnt in 2026</span></p>
-</div>
-<figure class="mapbox">
-<img class="on" data-los="lo" src="img/los-700.webp" width="1400" height="438" loading="lazy" alt="3D map of south-central Crete for 700–800 MHz within 10 km: magenta marks land with no mobile antenna in line of sight, dots are antennas, orange outlines are the areas burnt in 2026">
-<img data-los="hi" src="img/los-5g.webp" width="1400" height="438" loading="lazy" alt="The same map for 5G at 3.5 GHz within 3 km: magenta now covers most of the burnt land">
-</figure>
-<div class="losfoot">
-<div class="meter pick" role="img" aria-label="Burnt land with no antenna in line of sight: 21 percent at 700 to 800 megahertz within 10 kilometres, 72 percent for 5G at 3.5 gigahertz within 3 kilometres">
-<p class="mcap">Burnt land with no antenna in line of sight</p>
-<div class="mrow on" data-los="lo"><span>700–800 MHz, 10 km</span><i><s style="width:21%"></s></i><b>21%</b></div>
-<div class="mrow" data-los="hi"><span>5G 3.5 GHz, 3 km</span><i><s style="width:72%"></s></i><b>72%</b></div>
-</div>
-<div><p class="small">Indicative: terrain only, without vegetation, buildings or antenna power. All operators together.</p>
-<div class="links"><a class="btn p" href="https://claude.ai/artifact/DpZuRtCh1g6bYGVj55awa2">Open the interactive map</a><a class="btn s" href="blind-spots.html">About the study</a></div></div>
-</div>
-</div></section>
 
-<section class="band" id="projects"><div class="wrap">
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>Projects</h2><p>Today’s work runs from AI traffic to 5G on drones. Earlier projects produced open-source systems, a spin-off and award-winning measurements.</p></div>
 <div class="cards">
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-drone"/></svg></span><div><h3>AEGIS</h3><p>Drones and portable 5G base stations that keep fire services and civil protection connected in disasters. Evolved from AERIAL.</p><span class="pill">Funded by ELKAK</span></div></article>
-<article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><div><h3>Mobile blind spots</h3><p>Where phones reach no antenna over land burnt in 2026. <a href="#los">See the map</a></p><span class="pill">Research, 2026</span></div></article>
+<article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><div><h3>Mobile blind spots</h3><p>Line of sight from every antenna to land burnt in 2026, at 700–800 MHz and with 5G. <a href="blind-spots.html">See the maps</a></p><span class="pill">Research, 2026</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mesh"/></svg></span><div><h3>Mini-Internet platform</h3><p>Students run and defend a cloud-native Internet, now with AI agents in the loop.</p><span class="pill">Education</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></span><div><h3>AI traffic identification</h3><p>Which language model or AI agent is behind encrypted traffic?</p><span class="pill">Research</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-fin"/></svg></span><div><h3>WiresharkMCP</h3><p>Lets AI assistants analyse packet captures in Wireshark.</p><span class="pill">Tool</span></div></article>
@@ -390,7 +370,7 @@ footer a{color:#fff}
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><div><h3>GR-OTWatch</h3><p>Monitors industrial, IoT and data-store services exposed in Greece.</p><span class="pill">challenge4security second round, 2026</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dish"/></svg></span><div><h3>Satellite Internet</h3><p>How satellite networks such as Starlink perform and route traffic.</p><span class="pill">Measurement</span></div></article>
 </div>
-<h3 class="sec3">Landmark projects</h3>
+<details class="more"><summary>Landmark projects, measurements and tools</summary>
 <div class="gantt">
 <div class="gr ax" aria-hidden="true"><div class="gn"></div><div class="gt"><span style="left:3.85%">2014</span><span style="left:19.23%">2016</span><span style="left:34.62%">2018</span><span style="left:50%">2020</span><span style="left:65.38%">2022</span><span style="left:80.77%">2024</span><span style="left:96.15%">2026</span></div></div>
 <div class="gr"><div class="gn"><b>NetVolution</b><span>ERC Starting Grant, <span class="nw">2014–2018</span>, <span class="nw">€1.41M</span></span></div><div class="gt"><i class="gb" style="left:0;width:38.46%" title="NetVolution, 2014–2018"></i></div></div>
@@ -411,6 +391,7 @@ footer a{color:#fff}
 <article class="tl"><span class="pill">Data</span><h3>Eyeball-Jedi and IPEN</h3><p>How a country’s largest user networks connect, and Internet growth against economic and political indicators.</p></article>
 <article class="tl"><span class="pill">Tool</span><h3>SIREN</h3><p>Emulates hybrid SDN and BGP inter-domain routing.</p></article>
 </div>
+</details>
 </div></section>
 
 <section class="band blue" id="impact"><div class="wrap">
@@ -499,7 +480,7 @@ footer a{color:#fff}
 
 <section class="band" id="publications" style="padding-top:0"><div class="wrap pn">
 <aside class="newsbox" id="news"><h2>News</h2><ol class="news">
-<li><time>Dec 2026</time><span><a href="#los">A map</a> of mobile blind spots over the land burnt in southern Crete in 2026.</span></li>
+<li><time>Dec 2026</time><span><a href="blind-spots.html">Maps</a> of mobile blind spots over the land burnt in southern Crete in 2026.</span></li>
 <li><time>Nov 2026</time><span>Our poster on open-source LLMs for leaked-file classification appeared at ACM CCS 2026.</span></li>
 <li><time>Sep 2026</time><span>Alumnus Savvas Kastanakis joined the University of Liège as an Assistant Professor.</span></li>
 <li><time>Jun 2026</time><span>GR-OTWatch, Stefanos Koukodimos’s BSc thesis platform, reached the second round of challenge4security and was presented in Athens.</span></li>
@@ -627,11 +608,6 @@ for(let j=n-1;j>=0;j--)L[j]=Math.max(0,Math.min(L[j],j===n-1?W-w:L[j+1]-w-gap));
 row.innerHTML=r.map((o,j)=>`<div class="lab" style="left:${L[j]}px;width:${w}px"><b>${o.y}</b>${esc(o.t)}</div>`).join('');
 row.style.height=Math.max(0,...[...row.children].map(c=>c.offsetHeight))+'px'})};
 const routeObs=new ResizeObserver(drawRoute);routeObs.observe(rail);
-
-const seg=$('seg');
-seg.addEventListener('click',e=>{const b=e.target.closest('.segb');if(!b)return;
-for(const c of seg.querySelectorAll('.segb'))c.setAttribute('aria-pressed',c===b);
-for(const el of document.querySelectorAll('[data-los]'))el.classList.toggle('on',el.dataset.los===b.dataset.k)});
 
 $('team').innerHTML=TEAM.map(r=>`<article class="mem"><span class="pill">${esc(r[1])}</span><h3>${who(r[0],r[3])}</h3><p>${esc(r[2])}</p></article>`).join('');
 
