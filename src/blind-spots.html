@@ -20,7 +20,7 @@ __HEADER__
 <h1>Mobile blind spots in burnt areas</h1>
 <p>Where can a phone reach no antenna at all? We computed line of sight over terrain from every mobile antenna registered with EETT to the land burnt in the five largest fires of summer 2026 in southern Crete: 7,018 hectares (EFFIS) and 746 Cosmote, Vodafone and Nova sites.</p>
 <div class="meter" role="img" aria-label="Burnt land with no antenna in line of sight: 21 percent with any operator, 47 to 61 percent with a single operator">
-<p class="mcap">Burnt land with no antenna in line of sight</p>
+<p class="mcap">Burnt land with no antenna in line of sight, 700–800 MHz within 10 km</p>
 <div class="mrow"><span>Any operator</span><i><s style="width:21%"></s></i><b>21%</b></div>
 <div class="mrow"><span>One operator’s SIM</span><i><s style="width:47%"></s><u style="left:47%;width:14%"></u></i><b>47–61%</b></div>
 </div>
@@ -43,7 +43,33 @@ __HEADER__
 </div>
 </article>
 </div></section>
+<section class="band blue" id="los"><div class="wrap">
+<div class="head"><h2>The map at two frequencies</h2><p>5G at 3.5 GHz reaches less far than 700–800 MHz, so the blind spots grow.</p></div>
+<div class="losbar">
+<div class="seg" id="seg" role="group" aria-label="Frequency and range"><button type="button" class="segb" data-k="lo" aria-pressed="true">700–800 MHz, 10 km</button><button type="button" class="segb" data-k="hi" aria-pressed="false">5G 3.5 GHz, 3 km</button></div>
+<p class="key"><span><i class="sw blind"></i>No antenna in line of sight</span><span><i class="sw ant"></i>Antenna, coloured by operator</span><span><i class="sw burnt"></i>Burnt in 2026</span></p>
+</div>
+<figure class="mapbox">
+<img class="on" data-los="lo" src="img/los-700.webp" width="1400" height="438" alt="3D map of south-central Crete for 700–800 MHz within 10 km: magenta marks land with no mobile antenna in line of sight, dots are antennas, orange outlines are the areas burnt in 2026">
+<img data-los="hi" src="img/los-5g.webp" width="1400" height="438" loading="lazy" alt="The same map for 5G at 3.5 GHz within 3 km: magenta now covers most of the burnt land">
+</figure>
+<div class="losfoot">
+<div class="meter pick" role="img" aria-label="Burnt land with no antenna in line of sight: 21 percent at 700 to 800 megahertz within 10 kilometres, 72 percent for 5G at 3.5 gigahertz within 3 kilometres">
+<p class="mcap">Burnt land with no antenna in line of sight</p>
+<div class="mrow on" data-los="lo"><span>700–800 MHz, 10 km</span><i><s style="width:21%"></s></i><b>21%</b></div>
+<div class="mrow" data-los="hi"><span>5G 3.5 GHz, 3 km</span><i><s style="width:72%"></s></i><b>72%</b></div>
+</div>
+<div><p class="small">All operators together. Indicative: terrain only, without vegetation, buildings or antenna power.</p>
+<div class="links"><a class="btn p" href="https://claude.ai/artifact/DpZuRtCh1g6bYGVj55awa2">Open the interactive map</a></div></div>
+</div>
+</div></section>
 </main>
 __FOOTER__
+<script>
+{const seg=document.getElementById('seg');
+seg.addEventListener('click',e=>{const b=e.target.closest('.segb');if(!b)return;
+for(const c of seg.querySelectorAll('.segb'))c.setAttribute('aria-pressed',c===b);
+for(const el of document.querySelectorAll('[data-los]'))el.classList.toggle('on',el.dataset.los===b.dataset.k)})}
+</script>
 </body>
 </html>
