@@ -326,7 +326,7 @@ footer a{color:#fff}
 <div class="figs">
 <div><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg><b>€2.6M+</b><span>in competitive funding, with three ERC grants</span></div>
 <div><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><b>1st</b><span>ACM SIGCOMM Best Paper for a Greek institution</span></div>
-<div><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><b id="nth">51</b><span>BSc and MSc theses supervised</span></div>
+<div><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><b id="nth">50</b><span>BSc and MSc theses supervised</span></div>
 <div><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg><b>9,400+</b><span>Google Scholar citations to the group’s papers</span></div>
 </div>
 <div class="routebox">
@@ -457,7 +457,7 @@ footer a{color:#fff}
 
 <section class="band" id="roster"><div class="wrap">
 <div class="thz">
-<div><h2><span id="nth2">51</span> theses since 2015</h2><p class="small">BSc and MSc theses at the University of Crete, by year of graduation.<span id="undated"></span></p>
+<div><h2><span id="nth2">50</span> theses since 2015</h2><p class="small">BSc and MSc theses at the University of Crete, by year of graduation.<span id="undated"></span></p>
 <p class="gkey"><span><i class="sw cool"></i>BSc</span><span><i class="sw hot"></i>MSc</span></p></div>
 <div class="cols" id="cols"></div>
 </div>
@@ -530,6 +530,9 @@ const TEAM=[
 ['Meletios Vasileiadis','MSc','Joined in October 2026'],
 ['Christina Kanava','BSc thesis','Extending WiresharkMCP'],
 ['Eva Mavrantonaki','BSc thesis','Satellite Internet measurements']];
+// Theses come from src/theses.json, exported from the Notion database Thesis Students.
+const THESES=__THESES__;
+const LINKS={'Petros Gigis':'https://www.pgigis.net'};
 const ALUM=[
 ['Christos Liaskos','Postdoc','2014–','Programmable metasurfaces (VisorSurf); now Associate Professor, University of Ioannina','https://www.cse.uoi.gr/~cliaskos/'],
 ['Vasileios Kotronis','Postdoc','2016–','ARTEMIS; co-founder and CTO of Code BGP'],
@@ -543,57 +546,7 @@ const ALUM=[
 ['Alexandros Kornilakis','Software engineer','','Internet peering in the war in Ukraine (TMA 2024)'],
 ['Petroula Karagianni','Research staff','',''],
 ['Tewelde Degefa Assefa','PhD researcher','','Marie Skłodowska-Curie researcher, WiVi-2020'],
-['George Eptaminitakis','MSc',2022,'BPHS: A BGP Prefix Hijacking Simulation Tool Supporting RPKI filtering'],
-['Antonios Chatzivasileiou','MSc',2021,'P4Debugger: Tracing through Network Changes with Table-Version Packet Tainting'],
-['Konstantinos Arakadakis','MSc',2021,'Multiplatform incremental OTAP strategy for resource-constrained IoT devices'],
-['Savvas Kastanakis','MSc',2020,'Evaluation of Network-aware Recommendation Systems in Realistic Settings'],
-['Nikolaos Karamalegkos','MSc',2019,'A middleware platform for IoT devices'],
-['Alexandros Milolidakis','MSc',2018,'Detecting Traffic Anomalies At Colocation Facilities'],
-['Dimitris Mavrommatis','MSc',2018,'ARTEMI-ONOS: SDN-based Real-Time Detection and Automatic Mitigation of BGP Prefix Hijacking'],
-['Petros Gigis','MSc',2018,'Measuring the Internet Connectivity Between User Populations Using Active Measurement Approaches','https://www.pgigis.net'],
-['Ioannis Papoutsidakis','MSc',2018,'Linear Coding for the Gaussian Multiple Access Channel that achieves Sum Capacity'],
-['Emmanouil Lakiotakis','MSc',2017,'SDN-based Application-Network Collaboration for Low-Latency Networked Music Performance Systems'],
-['Michalis Bamiedakis','MSc',2017,'Farcast: Improving Forecasting Accuracy via SDN'],
-['Georgios Vardakis','MSc',2017,'METAL: Multiple Emitters Tracking And Localization system'],
-['Konstantinos Triantafilakis','MSc',2017,'Phasma: An Automatic Modulation Classification System Based on Random Forest'],
-['Georgios Tsirakakis','MSc','',''],
-['Isidoros Chatzichrysos','BSc',2026,'NLQ4IYP: A Text-to-Cypher Agent and Evaluation Pipeline for the Internet Yellow Pages Knowledge Graph'],
-['Aikaterini Kourpa','BSc',2026,'Backend Architecture and Automation for the SaaS Mini-Internet Platform'],
-['Ioanna Manolitsi','BSc',2026,'Interactive Web Interface for the SaaS Mini-Internet Platform'],
-['Stefanos Koukodimos','BSc',2026,'Internet-Exposed OT, IoT and Data-Store Services in Greece: A Passive Measurement and the GR-OTWatch Monitoring Platform'],
-['Anastasia Lora','BSc',2026,'Passive fingerprinting of small language models from network traffic'],
-['Ioannis Thalassinos','BSc',2026,'A virtual wallet for the Mini-Internet platform'],
-['Anastasia Dourou','BSc',2026,'WiresharkMCP'],
-['Meletios Vasileiadis','BSc',2026,'Model fingerprinting'],
-['Giorgos Goupos','BSc',2025,'An autograder for the Mini-Internet'],
-['Aristomenis Zagakos','BSc',2025,'ARTEMIS'],
-['Christina Papachristoudi','BSc',2025,'An authorization framework for IoT with decentralized identifiers and verifiable credentials'],
-['Pavlos Grigoriadis','BSc',2025,'An over-the-air programming module for the Zephyr OS'],
-['Melina Petousaki','BSc',2024,'ARTEMIS Lite'],
-['Aikaterini Lionta','BSc',2023,''],
-['Ioakeim Nikoloudakis','BSc',2023,'Renewing traIXroute'],
-['Andreas Siskos','BSc',2021,''],
-['Dimitris Karathanasis','BSc',2020,''],
-['George Eptaminitakis','BSc',2020,''],
-['George Moudatsakis','BSc',2020,'BGP wedgie detection over ONOS'],
-['Eleftheria Plevridi','BSc',2020,'An Android application for a smart-product project at FORTH'],
-['Vasilis Petropoulos','BSc',2019,'Secure bootstrapping for IoT devices'],
-['Ilias Sfyrakis','BSc',2019,'Interdomain Routing Blockchain'],
-['Alexandros Ntotsikas','BSc',2018,'Network automation: configuring access control lists'],
-['Konstantinos Arakadakis','BSc',2018,'Comparison of BGP Hijacking Detection Systems'],
-['Savvas Kastanakis','BSc',2018,'On Building a Youtube Caching and Recommendation System for Android Devices'],
-['Christos Kadigkos','BSc',2018,'Red Pitaya Implementation of Baseband Sweep Phase Difference Detector'],
-['Elias Matzelios','BSc',2017,'Fortifying Network Topologies Against DDoS Attacks Using Optimization Algorithms'],
-['Michael Vassalos','BSc',2017,'GPU-based Real-Time Spectrum Analyzer User Interface Implementation'],
-['Georgios Floros','BSc',2017,'FPGA Implementation for the PCI-e Communication Support in SDR Card'],
-['Gavriil Chaviaras','BSc',2016,'Minilogic: Graphical Environment for Managing SDN Simulations'],
-['Nestoras Sdoukos','BSc',2016,'GPU-based Real-time Spectrum Analyzer Implementation'],
-['Louka Kovatsevic','BSc',2016,'Implementation of Sensor Measurements Collector'],
-['Petros Gigis','BSc',2015,'Internet Penetration Estimation Based on Internet Measurements','https://www.pgigis.net'],
-['Anastasia Ntagianta','BSc',2015,'Outdoor Sensor Network Set-up and Experiment'],
-['Nikolaos Stefanou','BSc',2015,'Indoor Sensor Network Set-up and Experiment'],
-['Antonios Tzougkarakis','BSc',2015,'SDR-based Sensor Network Development'],
-['Zisis Orfanidis','BSc','','']];
+...THESES.map(r=>[...r,LINKS[r[0]]])];
 
 const ST=[...$('vr').children].map(li=>[+li.dataset.y,li.lastChild.textContent.trim()]);
 const Y0=2013.5,Y1=2026.5,up=$('up'),dn=$('dn'),rail=$('rail');
@@ -622,7 +575,7 @@ let ch='';for(let v=0;v<=top;v+=top/2)ch+=`<i class="gl" style="bottom:${26+v/to
 for(let y=ya;y<=yb;y++){const i=y-ya,b=TY[y]?.BSc||0,m=TY[y]?.MSc||0,s=String(y);
 ch+=`<div class="col${i<2?' l':i>NY-3?' r':''}" tabindex="0"><div class="stk">${b?`<i class="b" style="height:${b/top*PH}px"></i>`:''}${m?`<i class="m" style="height:${m/top*PH-(b?2:0)}px"></i>`:''}<span class="tip"><b>${y}</b>: ${b} BSc${m?`, ${m} MSc`:''}</span></div><span class="yl"><span class="yc">${s.slice(0,2)}</span><span class="ya">’</span>${s.slice(2)}</span></div>`}
 const cols=$('cols');cols.innerHTML=ch;cols.style.gridTemplateColumns=`repeat(${NY},minmax(0,1fr))`;
-$('undated').textContent=undated?` ${undated} without a recorded year are not shown.`:'';
+$('undated').textContent=undated?` ${undated} without a recorded year ${undated>1?'are':'is'} not shown.`:'';
 
 const AK=[['all','All'],['res','Postdocs and engineers'],['MSc','MSc'],['BSc','BSc']];
 let ak='all';

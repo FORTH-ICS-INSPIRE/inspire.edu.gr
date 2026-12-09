@@ -1,10 +1,13 @@
 import json, pathlib
 src = pathlib.Path(__file__).resolve().parent
 out = src.parent
-pubs = json.loads((src / 'pubs.json').read_text())
 t = (src / 'template.html').read_text()
-assert t.count('__PUBS__') == 1
-(out / 'index.html').write_text(t.replace('__PUBS__', json.dumps(pubs, ensure_ascii=False).replace('</', '<\\/')))
+# pubs.json: publications. theses.json: BSc and MSc theses, exported from the Notion database Thesis Students.
+for key, name in (('__PUBS__', 'pubs.json'), ('__THESES__', 'theses.json')):
+    data = json.loads((src / name).read_text())
+    assert t.count(key) == 1, key
+    t = t.replace(key, json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+(out / 'index.html').write_text(t)
 
 # Other pages reuse the home page's styles, header and footer.
 def part(start, end):
