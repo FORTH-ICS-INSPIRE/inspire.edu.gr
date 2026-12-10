@@ -18,9 +18,14 @@ shared = {
     '__HEADER__': part('<header>', '</header>').replace('href="#', 'href="index.html#'),
     '__FOOTER__': part('<footer', '</footer>'),
 }
-for name in ['blind-spots.html']:
+# The icon sprite, for pages that use the icons.
+optional = {'__ICONS__': part('<svg width="0" height="0"', '</defs></svg>')}
+for name in ['blind-spots.html', '5g-testbed.html']:
     page = (src / name).read_text()
     for key, value in shared.items():
         assert page.count(key) == 1, (name, key)
+        page = page.replace(key, value)
+    for key, value in optional.items():
+        assert page.count(key) <= 1, (name, key)
         page = page.replace(key, value)
     (out / name).write_text(page)

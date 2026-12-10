@@ -137,6 +137,13 @@ h1{font-size:clamp(56px,8.5vw,104px)}
 .ft h1{font-size:clamp(30px,3.4vw,42px);line-height:1.06;margin-bottom:14px}
 .fig2{position:relative;overflow:hidden;min-height:300px;background:linear-gradient(#1d3f88,#10286a)}
 .fig2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig2 img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.feature.tb{margin-bottom:clamp(28px,3.5vw,44px)}
+.feature.tb .fig2{min-height:250px}
+.ft h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;margin-bottom:12px}
+.acad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 24px;align-items:center;margin-top:20px;padding:22px;border:1px solid var(--line);border-radius:16px}
+.acad h3{margin-bottom:6px}
+.acad p{margin:0;font-size:15px;line-height:1.5;color:var(--mute);max-width:80ch}
 .crumb{margin:0 0 18px;font-weight:700}
 .sec3{margin:52px 0 18px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
@@ -287,6 +294,7 @@ footer a{color:#fff}
 @media(max-width:900px){.trail{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 0 0 28px}.trail::before{left:6px;right:auto;top:8px;bottom:8px;width:3px;height:auto;background:linear-gradient(var(--sky),var(--mag))}.trail li::before{left:-28px;top:3px}}
 @media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}.newsbox{position:static}}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "r" "l" "f"}.routebox{margin:22px 0 26px}.hr{display:none}.vr{position:relative;width:auto;height:auto;overflow:visible;clip-path:none}.figs{margin-top:30px}}
+@media(max-width:700px){.acad{grid-template-columns:minmax(0,1fr);align-items:start}.acad .btn{justify-self:start}}
 @media(max-width:600px){.head,.join .wrap,.contact,.themes,.cards,.now,.tiles,.team,.courses,.c2{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr)}.ax .gn{display:none}.ax .gt span:first-child{left:0!important;transform:none}.ax .gt span:last-child{left:auto!important;right:0;transform:none}.mapbox{aspect-ratio:16/10}.segb{font-size:14px;padding:0 12px}.yc{display:none}.ya{display:inline}.svc li{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;gap:2px;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
 @media(prefers-reduced-motion:reduce){.pkt{display:none}.mapbox img,.pick .mrow{transition:none}}
 </style>
@@ -313,6 +321,11 @@ footer a{color:#fff}
 <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 11.5h5V17H4v-5.5C4 8.5 5.5 6.5 8.5 6M14 11.5h5V17h-5v-5.5c0-3 1.5-5 4.5-5.5"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v13.5H5.5A1.5 1.5 0 0 0 4 19z"/><path d="M4 19a1.5 1.5 0 0 0 1.5 1.5H20v-3"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.8 6.5L12 13l8.2-6.5"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M8 3h6.5L19 7.5V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="7" height="7" rx="1.2"/><path d="M12.5 11v7M9 14.5h7"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.6"/><rect x="4" y="13" width="16" height="7" rx="1.6"/><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4.5M12 16.5h4.5"/></symbol>
+<symbol id="i-indoor" viewBox="0 0 24 24"><path d="M3.5 10.5L12 4l8.5 6.5V20h-17z"/><circle cx="12" cy="15" r="1.2"/><path d="M9.6 12.6a3.4 3.4 0 0 0 0 4.8M14.4 12.6a3.4 3.4 0 0 1 0 4.8"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.8c3.2 1.9 4.8 5.2 4.6 9.6L14.5 16h-5l-2.1-3.6C7.2 8 8.8 4.7 12 2.8z"/><circle cx="12" cy="9.5" r="1.7"/><path d="M9.5 16L7 19.5l3.3-.6M14.5 16l2.5 3.5-3.3-.6M12 18v3"/></symbol>
+<symbol id="i-router" viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M10.5 16.5h.01M15 16.5h3M12 13V9.5M8.8 7.6a4.6 4.6 0 0 1 6.4 0M6.3 5.1a8.2 8.2 0 0 1 11.4 0"/></symbol>
 </defs></svg>
 <header><div class="hbar">
 <a class="logo" href="#top"><img src="img/inspire-white.png" alt="INSPIRE" width="137" height="24"></a>
@@ -337,7 +350,7 @@ footer a{color:#fff}
 <li data-y="2018"><b>2018</b>ARTEMIS stops BGP hijacks within a minute; ERC Proof of Concept, PHILOS</li>
 <li data-y="2019"><b>2019</b>Second ERC Proof of Concept, RAVEN</li>
 <li data-y="2021"><b>2021</b>ACM SIGCOMM Best Paper Award; Code BGP spin-off founded</li>
-<li data-y="2023"><b>2023</b>Code BGP acquired by Cisco</li>
+<li data-y="2023"><b>2023</b>Code BGP acquired by Cisco; the team joins ThousandEyes</li>
 <li data-y="2025"><b>2025</b>New course: Internet Measurements Laboratory</li>
 <li data-y="2026"><b>2026</b>Maps of mobile blind spots over burnt land</li>
 </ol>
@@ -352,7 +365,7 @@ footer a{color:#fff}
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Internet and society</h3><p>How politics, conflict and inequality show up in networks.</p><p class="tags"><span class="pill">Science 2016</span><span class="pill">TMA 2024</span><span class="pill">IMC PRIME 2025</span><span class="pill">IPEN</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-chip"/></svg></span><h3>AI on the network</h3><p>Recognising AI models and agents in encrypted traffic, and AI that helps run networks.</p><p class="tags"><span class="pill">AI traffic fingerprinting</span><span class="pill">WiresharkMCP</span><span class="pill">Agentic Mini-Internet</span></p></article>
 <article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Security of AI and data</h3><p>Attacks on AI agents, privacy in assistants, and sensitive files left open in the cloud.</p><p class="tags"><span class="pill">CCS 2026 poster</span><span class="pill">GR-OTWatch</span></p></article>
-<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, and coverage over burnt land.</p><p class="tags"><span class="pill">AEGIS</span><a class="pill" href="blind-spots.html">5G line of sight</a></p></article>
+<article class="theme"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-tower"/></svg></span><h3>Resilient networks</h3><p>Networks that keep working in disasters: 5G on drones, coverage over burnt land, and a private 5G testbed.</p><p class="tags"><span class="pill">AEGIS</span><a class="pill" href="5g-testbed.html">5G testbed</a><a class="pill" href="blind-spots.html">5G line of sight</a></p></article>
 </div>
 <p class="earlier">Earlier: software-defined inter-domain routing, link-flooding attacks, IPv4 address-space use and programmable metasurfaces.</p>
 </div></section>
@@ -360,6 +373,14 @@ footer a{color:#fff}
 
 <section class="band" id="projects" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>Projects</h2><p>Today’s work runs from AI traffic to 5G on drones. Earlier projects produced open-source systems, a spin-off and award-winning measurements.</p></div>
+<article class="feature tb">
+<div class="ft">
+<h3>Private 5G testbed at FORTH</h3>
+<p>We set up a private 5G network on the FORTH campus with Cisco. Our students and FORTH research groups test 5G on it, from drones in disasters to sensors and edge computing, and it is open to start-ups.</p>
+<div class="links"><a class="btn p" href="5g-testbed.html">Explore the testbed</a></div>
+</div>
+<div class="fig2"><img src="img/5g-testbed.svg" width="600" height="300" loading="lazy" alt="Drawing: a 5G antenna on the roof of a FORTH building serves a phone and a sensor on the campus, with edge servers beside the building; a drone carries a portable 5G base station"></div>
+</article>
 <div class="cards">
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-drone"/></svg></span><div><h3>AEGIS</h3><p>Drones and portable 5G base stations that keep fire services and civil protection connected in disasters. Evolved from AERIAL.</p><span class="pill">Funded by ELKAK</span></div></article>
 <article class="card"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><div><h3>Mobile blind spots</h3><p>Line of sight from every antenna to land burnt in 2026, at 700–800 MHz and with 5G. <a href="blind-spots.html">See the maps</a></p><span class="pill">Research, 2026</span></div></article>
@@ -379,7 +400,7 @@ footer a{color:#fff}
 <div class="gr"><div class="gn"><b>VisorSurf</b><span>FET Open, <span class="nw">2017–2020</span>, <span class="nw">€5.75M</span> consortium</span></div><div class="gt"><i class="gb" style="left:23.08%;width:30.77%" title="VisorSurf, 2017–2020"></i></div></div>
 <div class="gr"><div class="gn"><b>PHILOS</b><span>ERC Proof of Concept, <span class="nw">2019–2020</span></span></div><div class="gt"><i class="gb hot" style="left:38.46%;width:15.38%" title="PHILOS, 2019–2020"></i></div></div>
 <div class="gr"><div class="gn"><b>RAVEN</b><span>ERC Proof of Concept, <span class="nw">2020–2021</span></span></div><div class="gt"><i class="gb hot" style="left:46.15%;width:15.38%" title="RAVEN, 2020–2021"></i></div></div>
-<div class="gr"><div class="gn"><b><a href="#codebgp">Code BGP</a></b><span>Spin-off, <span class="nw">2021–2023</span>, then acquired</span></div><div class="gt"><i class="gb hot" style="left:53.85%;width:23.08%" title="Code BGP, 2021–2023"></i></div></div>
+<div class="gr"><div class="gn"><b><a href="#codebgp">Code BGP</a></b><span>Spin-off, <span class="nw">2021–2023</span>, then acquired by Cisco</span></div><div class="gt"><i class="gb hot" style="left:53.85%;width:23.08%" title="Code BGP, 2021–2023"></i></div></div>
 </div>
 <p class="gkey"><span><i class="sw hot"></i>Routing security, from ARTEMIS to Code BGP</span><span><i class="sw cool"></i>Other grants</span></p>
 <h3 class="sec3">Measurements and tools</h3>
@@ -403,12 +424,12 @@ footer a{color:#fff}
 <a class="btn s" href="https://github.com/FORTH-ICS-INSPIRE/artemis">ARTEMIS on GitHub</a></div>
 </div>
 <div class="story" id="codebgp">
-<h3>Code BGP, from lab to acquisition</h3>
+<h3>Code BGP, from the lab to Cisco ThousandEyes</h3>
 <ol class="trail">
 <li><b>Research</b>From AS Rank at CAIDA to the group’s papers at ACM SIGCOMM and in Science.</li>
 <li><b>ARTEMIS, from 2016</b>Open-source hijack detection, adopted before the company existed.</li>
 <li><b>Spin-off, 2021</b>Fontas (CEO), Vasileios Kotronis (CTO) and Lefteris Manassakis (COO) found Code BGP, backed by Marathon VC.</li>
-<li><b>Acquired, August 2023</b>The first FORTH start-up to be acquired by a Silicon Valley company.</li>
+<li><b>Acquired by Cisco, August 2023</b>The team joined ThousandEyes, the leading company in Internet and network monitoring. The first FORTH start-up to be acquired by a Silicon Valley company.</li>
 </ol></div>
 <div class="c2">
 <div><h3>Recognition</h3><ul class="awards">
@@ -475,6 +496,9 @@ footer a{color:#fff}
 <article class="course"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></span><h3>Internet Measurements Laboratory</h3><p class="k">CS-459, undergraduate, autumn, since 2025</p><p>Measure the live Internet with Wireshark, RIPE Atlas, M-Lab and the Internet Yellow Pages.</p><a href="https://www.csd.uoc.gr/~hy459/">Course site</a></article>
 <article class="course"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><h3>Introduction to Research in Networks</h3><p class="k">CS-533, graduate, spring, since 2016</p><p>Read, present and review papers, then reproduce a published result.</p><a href="https://www.csd.uoc.gr/~hy533/">Course site</a></article>
 </div>
+<div class="acad"><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-router"/></svg></span>
+<div><h3>Cisco Networking Academy</h3><p>We set up a Cisco Networking Academy at the University of Crete. Its CCNA course, 100 hours over four months in English, runs through KEDIVIM, the University’s lifelong-learning centre, and prepares students and professionals for Cisco certification.</p></div>
+<a class="btn o" href="https://kedivim.uoc.gr/en/program/cisco-ccna-networking-course/">Course page</a></div>
 <p class="before">Earlier: CS-436 Software-Defined Networks, 2014–2023, with lectures and exercises open on <a href="https://opencourses.uoc.gr/course/view.php?id=314&amp;lang=en">UoC OpenCourses</a>; networking courses at ETH Zurich and the Open University of Cyprus.</p>
 </div></section>
 
