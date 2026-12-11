@@ -5,5 +5,6 @@ Static website of the INSPIRE group (FORTH-ICS and University of Crete), served 
 - `index.html`, `blind-spots.html` and `5g-testbed.html` are generated: edit the sources, not these files.
 - Sources are in `src/`: `template.html` (home page), `pubs.json` (publications), `theses.json` (BSc and MSc theses) `blind-spots.html` and `5g-testbed.html` (pages that reuse the home page's styles, header, footer and icons). Run `python3 src/build.py` to regenerate all three pages.
 - `theses.json` is exported from the Notion database Thesis Students, which is the source of truth for theses: completed BSc and MSc rows, as `[name, degree, year, title]`. Update Notion first, then the file.
+- `maps/blind-spots/` is the interactive 3D map of mobile blind spots over the land burnt in 2026 (Greek; 18 areas, `index.html#south-crete` opens South Crete). It is static: `index.html`, `analysis.js` and per-area data in `data/`, loaded in the browser. Copied from the Claude artifact, not built.
 - Images are in `img/`: the line-of-sight maps, the 5G testbed drawing, the ARTEMIS screenshot and the logo.
-- Custom domain: once `www.inspire.edu.gr` has a CNAME record pointing to `forth-ics-inspire.github.io`, add the domain under Settings → Pages. To move hosts, copy the HTML files and the `img/` folder to any static web server.
+- Custom domain: once `www.inspire.edu.gr` has a CNAME record pointing to `forth-ics-inspire.github.io`, add the domain under Settings → Pages. To move hosts, copy the HTML files and the `img/` and `maps/` folders to any static web server.
