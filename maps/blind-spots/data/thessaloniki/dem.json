@@ -1,0 +1,1 @@
+{"z":11,"world":524288,"x0":295290,"y0":196801,"w":598,"h":596,"cell":57.928,"west":22.75955,"east":23.17017,"north":40.87978,"south":40.56963,"file":"dem.wasm","format":"gzip of Int16 little-endian metres, each row delta-coded from its first cell; -1 = sea, row 0 = north","source":"AWS Terrain Tiles (Terrarium), zoom 11"}
